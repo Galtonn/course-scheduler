@@ -18,3 +18,12 @@ Why is this project of interest to you?
 
 This project interests me because UBC uses way too many sites for the same things when it could be all put into
 one site. This will reduce confusion of both students and lecturers when finding and handling course material.
+
+## User Stories
+
+- As a user, I want to be able to add a new course
+- As a user, I want to be able to view a calender in each course
+- As a user, I want to be able to add new tasks that either occurs once or occurs repeatedly to set date(s) in the calender
+- As a user, I want to be able to view all my tasks on a date in the calender
+- As a user, I want to be able to mark tasks as completed
+- As a user, I want to be able to view my weekly schedule that displays all of the tasks that week
