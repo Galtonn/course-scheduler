@@ -17,4 +17,4 @@ Who will use it?
 Why is this project of interest to you?
 
 This project interests me because UBC uses way too many sites for the same things when it could be all put into
-one site. This will reduce confusion of both students and lecturers when finding course material.
+one site. This will reduce confusion of both students and lecturers when finding and handling course material.
