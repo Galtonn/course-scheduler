@@ -1,10 +1,20 @@
-# My Personal Project
+# My Personal Project - Scheduler
 
-## A subtitle
+## A scheduler that allows users to organize course materials and tasks
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+What will the application do?
 
-An example of text with **bold** and *italic* fonts.  
+The application allows users to add courses, and in each specific course, add tasks and materials on set dates.
+This will help users organize their work.
+
+Who will use it?
+
+- Students
+- Teachers
+- Lecturers
+- Anyone who wants to organize their work
+
+Why is this project of interest to you?
+
+This project interests me because UBC uses way too many sites for the same things when it could be all put into
+one site. This will reduce confusion of both students and lecturers when finding course material.
