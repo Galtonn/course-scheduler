@@ -27,3 +27,4 @@ one site. This will reduce confusion of both students and lecturers when finding
 - As a user, I want to be able to view all my tasks on a date in the calender
 - As a user, I want to be able to mark tasks as completed
 - As a user, I want to be able to view my weekly schedule that displays all of the tasks that week
+- As a user, I want to be able to add times for lectures, tutorials, and discussions for each course and see it displayed on the weekly schedule
