@@ -20,4 +20,5 @@ public class Menu {
     private void addCourse(String name) {
         // stub
     }
+    //test
 }
