@@ -19,4 +19,10 @@ public class TestCourse {
     void testGetters() {
         assertEquals("210", c.getName());
     }
+
+    @Test
+    void testSetters() {
+        c.changeName("110");
+        assertEquals("110", c.getName());
+    }
 }

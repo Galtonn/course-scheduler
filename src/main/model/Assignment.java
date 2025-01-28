@@ -33,8 +33,8 @@ public class Assignment extends Task {
     }
 
     // MODIFIES: this
-    // EFFECTS: updates grade of this to grade
-    public void updateGrade(int grade) {
+    // EFFECTS: changes grade of this to grade
+    public void changeGrade(int grade) {
         this.grade = grade;
     }
 

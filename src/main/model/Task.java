@@ -12,14 +12,14 @@ public class Task {
     }
 
     // MODIFIES: this
-    // EFFECTS: updates date of this to date
-    public void updateDate(String date) {
+    // EFFECTS: changes date of this to date
+    public void changeDate(String date) {
         this.date = date;
     }
 
     // MODIFIES: this
-    // EFFECTS: updates note of this to note
-    public void updateNote(String note) {
+    // EFFECTS: changes note of this to note
+    public void changeNote(String note) {
         this.note = note;
     }
 

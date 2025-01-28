@@ -21,4 +21,14 @@ public class TestTask {
         assertEquals("Do laundry", t.getNote());
         assertFalse(t.getCompleted());
     }
+
+    @Test
+    void testSetters() {
+        t.changeDate("January 28, 2025");
+        assertEquals("January 28, 2025", t.getDate());
+        t.changeNote("Do dishes");
+        assertEquals("Do dishes", t.getNote());
+        t.changeStatus(true);
+        assertTrue(t.getCompleted());
+    }
 }

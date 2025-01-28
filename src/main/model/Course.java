@@ -35,6 +35,12 @@ public class Course {
         // stub
     }
 
+    // MODIFIES: this
+    // EFFECTS: changes the name of the course
+    public void changeName(String name) {
+        this.name = name;
+    }
+
     public String getName() {
         return name;
     }
