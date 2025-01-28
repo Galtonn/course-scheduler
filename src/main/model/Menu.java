@@ -6,11 +6,11 @@ public class Menu {
     ArrayList<Course> courses;
 
     public Menu() {
-        courses = new ArrayList<>();
+        courses = new ArrayList<Course>();
         coursePrompt();
     }
 
-    // EFFECTS: asks the user if they want to exit the program or add a course
+    // EFFECTS: asks the user if they want to exit the program, add a course, or enter a course
     private void coursePrompt() {
         // stub
     }
