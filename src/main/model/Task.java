@@ -28,4 +28,16 @@ public class Task {
     public void changeStatus(Boolean completed) {
         this.completed = completed;
     }
+
+    public String getDate() {
+        return date;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public Boolean getCompleted() {
+        return completed;
+    }
 }

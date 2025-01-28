@@ -1,7 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-
 public class Assignment extends Task {
     String name;
     String priority; //(e.g., high, medium, low)
@@ -38,5 +36,21 @@ public class Assignment extends Task {
     // EFFECTS: updates grade of this to grade
     public void updateGrade(int grade) {
         this.grade = grade;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public String getPriority() {
+        return this.priority;
+    }
+
+    public String getCategory() {
+        return this.category;
+    }
+
+    public int getGrade() {
+        return this.grade;
     }
 }

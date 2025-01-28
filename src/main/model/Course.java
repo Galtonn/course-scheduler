@@ -34,4 +34,16 @@ public class Course {
     private void viewAssignments() {
         // stub
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
+
+    public ArrayList<Assignment> getAssignments() {
+        return assignments;
+    }
 }
