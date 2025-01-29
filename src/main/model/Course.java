@@ -29,7 +29,11 @@ public class Course {
     private void viewTasks() {
         int taskNum = 1;
         for (Task t : tasks) {
-            System.out.println("Task #" + taskNum + ": " + "Note: " + t.getNote() + " - Completed: " + t.getCompleted());
+            System.out.println("--------------------------------------------------------");
+            System.out.println("Task #" + taskNum + ":");
+            System.out.println("Note: " + t.getNote());
+            System.out.println("Status (true for completed, false for incomplete): " + t.getCompleted());
+            taskNum++;
         }
     }
 
@@ -42,7 +46,15 @@ public class Course {
 
     // EFFECTS: displays all assignments created so far
     private void viewAssignments() {
-        // stub
+        for (Assignment a : assignments) {
+            System.out.println("--------------------------------------------------------");
+            System.out.println("Assignment name: " + a.getName());
+            System.out.println("Assignment description: " + a.getNote());
+            System.out.println("Due date: " + a.getDate());
+            System.out.println("Assignment status (true for completed, false for incomplete): " + a.getCompleted());
+            System.out.println("Assignment priority: " + a.getPriority());
+            System.out.println("Assignment category: " + a.getCategory());
+        }
     }
 
     // MODIFIES: this
