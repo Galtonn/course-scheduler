@@ -16,18 +16,28 @@ public class Course {
     // MODIFIES: tasks
     // EFFECTS: adds a task to tasks given a name and a note
     private void addTask(String name, String note) {
-        // stub
+        this.tasks.add(new Task(name, note, false));
     }
 
     // MODIFIES: assignments
     // EFFECTS: adds an assignment to assignments given a name, a description, a due date, status, priority, and category
     private void addAssigment(String name, String description, String dueDate, Boolean completed, String priority, String category) {
-        // stub
+        this.assignments.add(new Assignment(name, description, dueDate, completed, priority, category));
     }
 
     // EFFECTS: displays all tasks created so far
     private void viewTasks() {
-        // stub
+        int taskNum = 1;
+        for (Task t : tasks) {
+            System.out.println("Task #" + taskNum + ": " + "Note: " + t.getNote() + " - Completed: " + t.getCompleted());
+        }
+    }
+
+    // REQUIRES: i > 0
+    // MODIFIES: this
+    // EFFECTS: removes a task from tasks at index i
+    private void removeTask(int i) {
+        this.tasks.remove(i);
     }
 
     // EFFECTS: displays all assignments created so far
@@ -42,14 +52,14 @@ public class Course {
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public ArrayList<Task> getTasks() {
-        return tasks;
+        return this.tasks;
     }
 
     public ArrayList<Assignment> getAssignments() {
-        return assignments;
+        return this.assignments;
     }
 }
