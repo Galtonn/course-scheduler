@@ -3,6 +3,7 @@ package ui;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import model.Assignment;
 import model.Course;
 
 public class Menu {
@@ -73,21 +74,198 @@ public class Menu {
                         String ans2 = s.next();
 
                         if (ans2.equals("A")) {
-
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the name of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the description of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String d = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the due date of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String dd = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the priority of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String p = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the category of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String ca = s.next();
+                            getCourse(n).addAssignment(na, d, dd, p, ca);
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Added assignment!");
                         } else if (ans2.equals("B")) {
-
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the the note for the task:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the date of the task:");
+                            System.out.println("-----------------------------------------------------");
+                            String dd = s.next();
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Added task!");
+                            getCourse(n).addTask(dd, na);
                         } else if (ans2.equals("C")) {
-                            
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the name of the assignment to delete:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+                            getCourse(n).removeAssignment(na);
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Removed assignment (if assignment was not found, nothing was done)!");
                         } else if (ans2.equals("D")) {
-                            
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the number of the task to delete:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+                            int num = Integer.valueOf(na);
+                            num--;
+                            getCourse(n).removeTask(num);
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Removed task (if task was not found, nothing was done)!");
                         } else if (ans2.equals("E")) {
-                            // PAIN
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the name of the assignment:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+
+                            while (true) {
+                                if (getCourse(n).hasAssignment(na)) {
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Here are your options:");
+                                    System.out.println("A) Change assignment name");
+                                    System.out.println("B) Change assignment description");
+                                    System.out.println("C) Change assignment due date");
+                                    System.out.println("D) Change assignment priority");
+                                    System.out.println("E) Change assignment category");
+                                    System.out.println("F) Update assignment grade");
+                                    System.out.println("G) Return to course");
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Please enter a letter corresponding to an option");
+                                    System.out.println("-----------------------------------------------------");
+                                    String op = s.next();
+
+                                    if (op.equals("A")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new name of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getAssignment(na).changeName(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("B")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new description of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getAssignment(na).changeNote(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("C")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new due date of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getAssignment(na).changeDate(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("D")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new priority of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getAssignment(na).changePriority(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("E")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new category of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getAssignment(na).changeCategory(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("F")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new grade of the assignment?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        int g = Integer.valueOf(nam);
+                                        getCourse(n).getAssignment(na).changeGrade(g);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("G")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Returning to course...");
+                                        break;
+                                    } else {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Invalid option. Please try again!");
+                                    }
+                                } else {
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Name not found. Please try again!");
+                                    break;
+                                }
+                            }
                         } else if (ans2.equals("F")) {
-                            // PAIN
+                            System.out.println("-----------------------------------------------------");
+                            System.out.println("Please enter the number of the task:");
+                            System.out.println("-----------------------------------------------------");
+                            String na = s.next();
+                            int num = Integer.valueOf(na);
+                            num--;
+
+                            while (true) {
+                                if (getCourse(n).hasTask(num)) {
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Here are your options:");
+                                    System.out.println("A) Change task date");
+                                    System.out.println("B) Change task note");
+                                    System.out.println("C) Return to course");
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Please enter a letter corresponding to an option");
+                                    System.out.println("-----------------------------------------------------");
+                                    String op = s.next();
+
+                                    if (op.equals("A")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new date of the task?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getTask(num).changeDate(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("B")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("What is the new note of the task?");
+                                        System.out.println("-----------------------------------------------------");
+                                        String nam = s.next();
+                                        getCourse(n).getTask(num).changeNote(nam);
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Done!");
+                                    } else if (op.equals("C")) {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Returning to course...");
+                                        break;
+                                    } else {
+                                        System.out.println("-----------------------------------------------------");
+                                        System.out.println("Invalid option. Please try again!");
+                                    }
+                                } else {
+                                    System.out.println("-----------------------------------------------------");
+                                    System.out.println("Name not found. Please try again!");
+                                    break;
+                                }
+                            }
                         } else if (ans2.equals("G")) {
-                            
+                            getCourse(n).viewAssignments();
                         } else if (ans2.equals("H")) {
-                            
+                            getCourse(n).viewTasks();
                         } else if (ans2.equals("I")) {
                             System.out.println("-----------------------------------------------------");
                             System.out.println("Returning to courses...");
@@ -128,11 +306,7 @@ public class Menu {
     // MODIFIES: courses
     // EFFECTS: deletes a course in courses with the given name or does nothing if its not in the list
     private void deleteCourse(String name) {
-        for (Course c : courses) {
-            if (c.getName().equals(name)) {
-                courses.remove(c);
-            }
-        }
+        courses.removeIf(Course -> Course.getName().equals(name));
     }
 
     // EFFECTS: returns true if a course with name could be found in courses, otherwise false
@@ -143,5 +317,15 @@ public class Menu {
             }
         }
         return false;
+    }
+
+    // EFFECTS: finds and returns the course that corresponds to the given name, or returns null
+    private Course getCourse(String name) {
+        for (Course c : courses) {
+            if (c.getName().equals(name)) {
+                return c;
+            }
+        }
+        return null;
     }
 }

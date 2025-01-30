@@ -22,9 +22,7 @@ one site. This will reduce confusion of both students and lecturers when finding
 ## User Stories
 
 - As a user, I want to be able to add a new course
-- As a user, I want to be able to view a calender in each course
-- As a user, I want to be able to add new tasks that either occurs once or occurs repeatedly to set date(s) in the calender
-- As a user, I want to be able to view all my tasks on a date in the calender
+- As a user, I want to be able to add new tasks by setting a date and adding a note
 - As a user, I want to be able to mark tasks as completed
 - As a user, I want to be able to view my weekly schedule that displays all of the tasks that week
 - As a user, I want to be able to add times for lectures, tutorials, and discussions for each course and see it displayed on the weekly schedule

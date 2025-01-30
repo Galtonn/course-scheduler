@@ -14,47 +14,67 @@ public class Course {
     }
 
     // MODIFIES: tasks
-    // EFFECTS: adds a task to tasks given a name and a note
-    private void addTask(String name, String note) {
-        this.tasks.add(new Task(name, note, false));
+    // EFFECTS: adds a task to tasks given a date and a note
+    public void addTask(String date, String note) {
+        this.tasks.add(new Task(date, note));
     }
 
     // MODIFIES: assignments
-    // EFFECTS: adds an assignment to assignments given a name, a description, a due date, status, priority, and category
-    private void addAssigment(String name, String description, String dueDate, Boolean completed, String priority, String category) {
-        this.assignments.add(new Assignment(name, description, dueDate, completed, priority, category));
+    // EFFECTS: adds an assignment to assignments given a name, a description, a due date, priority, and category
+    public void addAssignment(String name, String description, String dueDate, String priority, String category) {
+        this.assignments.add(new Assignment(name, description, dueDate, priority, category));
     }
 
     // EFFECTS: displays all tasks created so far
-    private void viewTasks() {
+    public void viewTasks() {
         int taskNum = 1;
         for (Task t : tasks) {
-            System.out.println("--------------------------------------------------------");
+            System.out.println("********************************************************");
             System.out.println("Task #" + taskNum + ":");
             System.out.println("Note: " + t.getNote());
-            System.out.println("Status (true for completed, false for incomplete): " + t.getCompleted());
             taskNum++;
         }
     }
 
-    // REQUIRES: i > 0
+    // REQUIRES: i >= 0
     // MODIFIES: this
-    // EFFECTS: removes a task from tasks at index i
-    private void removeTask(int i) {
-        this.tasks.remove(i);
+    // EFFECTS: removes a task from tasks at index i, or does nothing
+    public void removeTask(int i) {
+        if (hasTask(i)) {
+            this.tasks.remove(i);
+        }
     }
 
     // EFFECTS: displays all assignments created so far
-    private void viewAssignments() {
+    public void viewAssignments() {
         for (Assignment a : assignments) {
-            System.out.println("--------------------------------------------------------");
+            System.out.println("********************************************************");
             System.out.println("Assignment name: " + a.getName());
             System.out.println("Assignment description: " + a.getNote());
             System.out.println("Due date: " + a.getDate());
-            System.out.println("Assignment status (true for completed, false for incomplete): " + a.getCompleted());
             System.out.println("Assignment priority: " + a.getPriority());
             System.out.println("Assignment category: " + a.getCategory());
         }
+    }
+
+    // EFFECTS: removes an assignement from assignments given a name, or does nothing
+    public void removeAssignment(String name) {
+        assignments.removeIf(Assignment -> Assignment.getName().equals(name));
+    }
+
+    // EFFECT: returns true if an assignment of the given name is in assignments, otherwise false
+    public Boolean hasAssignment(String name) {
+        for (Assignment a : assignments) {
+            if (a.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // EFFECT: returns true if a task at the given number is in tasks, otherwise false
+    public Boolean hasTask(int num) {
+        return num <= Task.getCurrPos();
     }
 
     // MODIFIES: this
@@ -73,5 +93,20 @@ public class Course {
 
     public ArrayList<Assignment> getAssignments() {
         return this.assignments;
+    }
+
+    // EFFECTS: returns an assignment in assignments given a name, or returns null
+    public Assignment getAssignment(String name) {
+        for (Assignment a : assignments) {
+            if (a.getName().equals(name)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    // EFFECTS: returns a task in tasks given a number
+    public Task getTask(int num) {
+        return tasks.get(num);
     }
 }

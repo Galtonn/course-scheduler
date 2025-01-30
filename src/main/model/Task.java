@@ -6,10 +6,9 @@ public class Task {
     Boolean completed;
     static int taskPos = -1;
 
-    public Task(String date, String note, Boolean completed) {
+    public Task(String date, String note) {
         this.date = date;
         this.note = note;
-        this.completed = completed;
         taskPos++;
     }
 
@@ -39,11 +38,7 @@ public class Task {
         return this.note;
     }
 
-    public Boolean getCompleted() {
-        return this.completed;
-    }
-
-    public int getCurrPos() {
+    public static int getCurrPos() {
         return taskPos;
     }
 }

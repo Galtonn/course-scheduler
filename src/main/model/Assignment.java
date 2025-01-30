@@ -6,8 +6,8 @@ public class Assignment extends Task {
     String category; //(e.g., homework, project, research)
     int grade;
 
-    public Assignment(String name, String description, String dueDate, Boolean completed, String priority, String category) {
-        super(dueDate, description, completed);
+    public Assignment(String name, String description, String dueDate, String priority, String category) {
+        super(dueDate, description);
         this.name = name;
         this.priority = priority;
         this.category = category;
