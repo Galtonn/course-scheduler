@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 
-import model.Course;
-
 public class TestCourse {
     
     Course co;
