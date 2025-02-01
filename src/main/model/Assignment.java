@@ -38,18 +38,22 @@ public class Assignment extends Task {
         this.grade = grade;
     }
 
+    // EFFECTS: returns the name
     public String getName() {
         return this.name;
     }
 
+    // EFFECTS: returns the priority
     public String getPriority() {
         return this.priority;
     }
 
+    // EFFECTS: returns the category
     public String getCategory() {
         return this.category;
     }
 
+    // EFFECTS: returns the grade
     public int getGrade() {
         return this.grade;
     }

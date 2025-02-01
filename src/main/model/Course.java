@@ -76,7 +76,7 @@ public class Course {
 
     // EFFECT: returns true if a task at the given number is in tasks, otherwise false
     public Boolean hasTask(int num) {
-        return num <= Task.getCurrPos();
+        return num >= 0 && num < tasks.size();
     }
 
     // MODIFIES: this
@@ -85,6 +85,7 @@ public class Course {
         this.name = name;
     }
 
+    // EFFECTS: returns the name
     public String getName() {
         return this.name;
     }
@@ -102,5 +103,15 @@ public class Course {
     // EFFECTS: returns a task in tasks given a number
     public Task getTask(int num) {
         return tasks.get(num);
+    }
+
+    // EFFECTS: returns tasks
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
+
+    // EFFECTS: returns assignments
+    public HashSet<Assignment> getAssignments() {
+        return assignments;
     }
 }

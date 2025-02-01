@@ -4,12 +4,10 @@ public class Task {
     String date;
     String note;
     Boolean completed;
-    static int taskPos = -1;
 
     public Task(String date, String note) {
         this.date = date;
         this.note = note;
-        taskPos++;
     }
 
     // MODIFIES: this
@@ -30,15 +28,13 @@ public class Task {
         this.completed = completed;
     }
 
+    // EFFECTS: returns the date
     public String getDate() {
         return this.date;
     }
 
+    // EFFECTS: returns the note
     public String getNote() {
         return this.note;
-    }
-
-    public static int getCurrPos() {
-        return taskPos;
     }
 }
