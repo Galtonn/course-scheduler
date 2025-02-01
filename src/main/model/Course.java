@@ -1,16 +1,17 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public class Course {
     String name;
     ArrayList<Task> tasks;
-    ArrayList<Assignment> assignments;
+    HashSet<Assignment> assignments;
 
     public Course(String name) {
         this.name = name;
         this.tasks = new ArrayList<Task>();
-        this.assignments = new ArrayList<Assignment>();
+        this.assignments = new HashSet<Assignment>();
     }
 
     // MODIFIES: tasks
@@ -21,6 +22,7 @@ public class Course {
 
     // MODIFIES: assignments
     // EFFECTS: adds an assignment to assignments given a name, a description, a due date, priority, and category
+    //          If assignment added is a duplicate, the new one replaces the old one
     public void addAssignment(String name, String description, String dueDate, String priority, String category) {
         this.assignments.add(new Assignment(name, description, dueDate, priority, category));
     }
@@ -85,14 +87,6 @@ public class Course {
 
     public String getName() {
         return this.name;
-    }
-
-    public ArrayList<Task> getTasks() {
-        return this.tasks;
-    }
-
-    public ArrayList<Assignment> getAssignments() {
-        return this.assignments;
     }
 
     // EFFECTS: returns an assignment in assignments given a name, or returns null
