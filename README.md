@@ -21,8 +21,9 @@ one site. This will reduce confusion of both students and lecturers when finding
 
 ## User Stories
 
-- As a user, I want to be able to add a new course
-- As a user, I want to be able to add new tasks by setting a date and adding a note
-- As a user, I want to be able to mark tasks as completed
-- As a user, I want to be able to view my weekly schedule that displays all of the tasks that week
-- As a user, I want to be able to add times for lectures, tutorials, and discussions for each course and see it displayed on the weekly schedule
+- As a user, I want to be able to add and delete a course
+- As a user, I want to be able to view all of my added courses
+- As a user, I want to be able to add new tasks by setting a date and adding a note and these could be modified if I wanted
+- As a user, I want to be able to add new assignments by setting a date, adding a note, giving it a name, priority, and category and these could be modified if I wanted
+- As a user, I want to be able to delete tasks and assignments
+- As a user, I want to be able to view all of my tasks and assignments
