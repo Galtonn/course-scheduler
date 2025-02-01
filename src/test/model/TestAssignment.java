@@ -8,34 +8,34 @@ import model.Assignment;
 
 public class TestAssignment {
     
-    Assignment a;
+    Assignment as;
 
     @BeforeEach
     void runBefore() {
-        a = new Assignment("Phase 1", "Console based application", "January 28, 2025", "high", "cpsc");
+        as = new Assignment("Phase 1", "Console based application", "January 28, 2025", "high", "cpsc");
     }
 
     @Test
     void testGetters() {
-        assertEquals("Phase 1", a.getName());
-        assertEquals("Console based application", a.getNote());
-        assertEquals("January 28, 2025", a.getDate());
-        assertEquals("high", a.getPriority());
-        assertEquals("cpsc", a.getCategory());
+        assertEquals("Phase 1", as.getName());
+        assertEquals("Console based application", as.getNote());
+        assertEquals("January 28, 2025", as.getDate());
+        assertEquals("high", as.getPriority());
+        assertEquals("cpsc", as.getCategory());
     }
 
     @Test
     void testSetters() {
-        a.changeName("Phase 2");
-        assertEquals("Phase 2", a.getName());
-        a.changeNote("GUI application");
-        assertEquals("GUI application", a.getNote());
-        a.changeDate("January 31, 2025");
-        assertEquals("January 31, 2025", a.getDate());
-        a.changeStatus(true);
-        a.changePriority("low");
-        assertEquals("low", a.getPriority());
-        a.changeCategory("math");
-        assertEquals("math", a.getCategory());
+        as.changeName("Phase 2");
+        assertEquals("Phase 2", as.getName());
+        as.changeNote("GUI application");
+        assertEquals("GUI application", as.getNote());
+        as.changeDate("January 31, 2025");
+        assertEquals("January 31, 2025", as.getDate());
+        as.changeStatus(true);
+        as.changePriority("low");
+        assertEquals("low", as.getPriority());
+        as.changeCategory("math");
+        assertEquals("math", as.getCategory());
     }
 }

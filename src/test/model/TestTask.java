@@ -8,25 +8,25 @@ import model.Task;
 
 public class TestTask {
     
-    Task t;
+    Task ta;
 
     @BeforeEach
     void runBefore() {
-        t = new Task("January 31, 2025", "Do laundry");
+        ta = new Task("January 31, 2025", "Do laundry");
     }
 
     @Test
     void testGetters() {
-        assertEquals("January 31, 2025", t.getDate());
-        assertEquals("Do laundry", t.getNote());
+        assertEquals("January 31, 2025", ta.getDate());
+        assertEquals("Do laundry", ta.getNote());
     }
 
     @Test
     void testSetters() {
-        t.changeDate("January 28, 2025");
-        assertEquals("January 28, 2025", t.getDate());
-        t.changeNote("Do dishes");
-        assertEquals("Do dishes", t.getNote());
-        t.changeStatus(true);
+        ta.changeDate("January 28, 2025");
+        assertEquals("January 28, 2025", ta.getDate());
+        ta.changeNote("Do dishes");
+        assertEquals("Do dishes", ta.getNote());
+        ta.changeStatus(true);
     }
 }

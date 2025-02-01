@@ -8,21 +8,21 @@ import model.Course;
 
 public class TestCourse {
     
-    Course c;
+    Course co;
 
     @BeforeEach
     void runBefore() {
-        c = new Course("210");
+        co = new Course("210");
     }
 
     @Test
     void testGetters() {
-        assertEquals("210", c.getName());
+        assertEquals("210", co.getName());
     }
 
     @Test
     void testSetters() {
-        c.changeName("110");
-        assertEquals("110", c.getName());
+        co.changeName("110");
+        assertEquals("110", co.getName());
     }
 }
