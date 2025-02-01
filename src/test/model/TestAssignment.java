@@ -22,6 +22,7 @@ public class TestAssignment {
         assertEquals("January 28, 2025", as.getDate());
         assertEquals("high", as.getPriority());
         assertEquals("cpsc", as.getCategory());
+        assertEquals(0, as.getGrade());
     }
 
     @Test
@@ -32,10 +33,11 @@ public class TestAssignment {
         assertEquals("GUI application", as.getNote());
         as.changeDate("January 31, 2025");
         assertEquals("January 31, 2025", as.getDate());
-        as.changeStatus(true);
         as.changePriority("low");
         assertEquals("low", as.getPriority());
         as.changeCategory("math");
         assertEquals("math", as.getCategory());
+        as.changeGrade(91);
+        assertEquals(91, as.getGrade());
     }
 }
