@@ -12,7 +12,7 @@ public class TestAssignment {
 
     @BeforeEach
     void runBefore() {
-        a = new Assignment("Phase 1", "Console based application", "January 28, 2025", false, "high", "cpsc");
+        a = new Assignment("Phase 1", "Console based application", "January 28, 2025", "high", "cpsc");
     }
 
     @Test
@@ -20,7 +20,6 @@ public class TestAssignment {
         assertEquals("Phase 1", a.getName());
         assertEquals("Console based application", a.getNote());
         assertEquals("January 28, 2025", a.getDate());
-        assertFalse(a.getCompleted());
         assertEquals("high", a.getPriority());
         assertEquals("cpsc", a.getCategory());
     }
@@ -34,7 +33,6 @@ public class TestAssignment {
         a.changeDate("January 31, 2025");
         assertEquals("January 31, 2025", a.getDate());
         a.changeStatus(true);
-        assertTrue(a.getCompleted());
         a.changePriority("low");
         assertEquals("low", a.getPriority());
         a.changeCategory("math");

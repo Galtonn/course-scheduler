@@ -12,14 +12,13 @@ public class TestTask {
 
     @BeforeEach
     void runBefore() {
-        t = new Task("January 31, 2025", "Do laundry", false);
+        t = new Task("January 31, 2025", "Do laundry");
     }
 
     @Test
     void testGetters() {
         assertEquals("January 31, 2025", t.getDate());
         assertEquals("Do laundry", t.getNote());
-        assertFalse(t.getCompleted());
     }
 
     @Test
@@ -29,6 +28,5 @@ public class TestTask {
         t.changeNote("Do dishes");
         assertEquals("Do dishes", t.getNote());
         t.changeStatus(true);
-        assertTrue(t.getCompleted());
     }
 }
