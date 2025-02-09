@@ -65,7 +65,8 @@ public class TestCourse {
     void testGetters() {
         ArrayList<Assignment> list = new ArrayList<>(co.getAssignments());
         assertEquals("210", co.getName());
-        assertEquals(list.get(0), co.getAssignment("a1"));
+        assertEquals(list.get(0), co.getAssignment("a"));
+        assertEquals(co.getTasks().get(0), co.getTask(0));
     }
 
     @Test
