@@ -31,6 +31,7 @@ public class TestCourse {
 
     @Test
     void testRemoveTask() {
+        co.removeTask(10);
         assertEquals(2, co.getTasks().size());
         co.removeTask(0);
         assertEquals(1, co.getTasks().size());
@@ -40,10 +41,13 @@ public class TestCourse {
 
     @Test
     void testRemoveAssignment() {
+        co.removeAssignment("a2");
         assertEquals(2, co.getAssignments().size());
         co.removeAssignment("a");
         assertEquals(1, co.getAssignments().size());
         co.removeAssignment("a1");
+        assertEquals(0, co.getAssignments().size());
+        co.removeAssignment("a2");
         assertEquals(0, co.getAssignments().size());
     }
 
@@ -59,6 +63,8 @@ public class TestCourse {
         assertTrue(co.hasTask(0));
         assertTrue(co.hasTask(1));
         assertFalse(co.hasTask(2));
+        assertFalse(co.hasTask(100));
+        assertFalse(co.hasTask(-1));
     }
 
     @Test
@@ -66,6 +72,8 @@ public class TestCourse {
         ArrayList<Assignment> list = new ArrayList<>(co.getAssignments());
         assertEquals("210", co.getName());
         assertEquals(list.get(0), co.getAssignment("a"));
+        assertEquals(list.get(1), co.getAssignment("a1"));
+        assertNull(co.getAssignment("a2"));
         assertEquals(co.getTasks().get(0), co.getTask(0));
     }
 

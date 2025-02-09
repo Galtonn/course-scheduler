@@ -74,7 +74,7 @@ public class Course {
         return false;
     }
 
-    // EFFECT: returns true if a task at the given number is in tasks, otherwise false
+    // EFFECT: returns true if a task at the given index is in tasks, otherwise false
     public Boolean hasTask(int num) {
         return num >= 0 && num < tasks.size();
     }
