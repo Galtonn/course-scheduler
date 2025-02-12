@@ -1,9 +1,12 @@
 package ui;
 
 import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import model.Course;
+import model.Assignment;
+import model.Task;
 
 public class Menu {
     static HashSet<Course> courses;
@@ -133,16 +136,40 @@ public class Menu {
     // EFFECTS: edits a course corresponding to the command given
     private boolean processCourseEditOptionsPart2(String n, String ans2) {
         if (ans2.equals("G")) {
-            getCourse(n).viewAssignments();
+            viewAssignments(getCourse(n).getAssignments());
         } else if (ans2.equals("H")) {
-            getCourse(n).viewTasks();
+            viewTasks(getCourse(n).getTasks());
         } else if (ans2.equals("I")) {
             System.out.println("-----------------------------------------------------");
             System.out.println("Returning to courses...");
             return true;
         }
         return false;
-    }        
+    }
+
+    // EFFECTS: displays all assignments created so far
+    private void viewAssignments(HashSet<Assignment> assignments) {
+        for (Assignment a : assignments) {
+            System.out.println("********************************************************");
+            System.out.println("Assignment name: " + a.getName());
+            System.out.println("Assignment description: " + a.getNote());
+            System.out.println("Due date: " + a.getDate());
+            System.out.println("Assignment priority: " + a.getPriority());
+            System.out.println("Assignment category: " + a.getCategory());
+        }
+    }
+
+    // EFFECTS: displays all tasks created so far
+    private void viewTasks(ArrayList<Task> tasks) {
+        int taskNum = 1;
+        for (Task t : tasks) {
+            System.out.println("********************************************************");
+            System.out.println("Task #" + taskNum + ":");
+            System.out.println("Note: " + t.getNote());
+            System.out.println("Date: " + t.getDate());
+            taskNum++;
+        }
+    }
     
     // EFFECTS: prints the options for editing a course
     private void printCourseEditMenu() {

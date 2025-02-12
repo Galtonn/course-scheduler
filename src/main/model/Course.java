@@ -27,35 +27,12 @@ public class Course {
         this.assignments.add(new Assignment(name, description, dueDate, priority, category));
     }
 
-    // EFFECTS: displays all tasks created so far
-    public void viewTasks() {
-        int taskNum = 1;
-        for (Task t : tasks) {
-            System.out.println("********************************************************");
-            System.out.println("Task #" + taskNum + ":");
-            System.out.println("Note: " + t.getNote());
-            taskNum++;
-        }
-    }
-
     // REQUIRES: i >= 0
     // MODIFIES: this
     // EFFECTS: removes a task from tasks at index i, or does nothing
     public void removeTask(int i) {
         if (hasTask(i)) {
             this.tasks.remove(i);
-        }
-    }
-
-    // EFFECTS: displays all assignments created so far
-    public void viewAssignments() {
-        for (Assignment a : assignments) {
-            System.out.println("********************************************************");
-            System.out.println("Assignment name: " + a.getName());
-            System.out.println("Assignment description: " + a.getNote());
-            System.out.println("Due date: " + a.getDate());
-            System.out.println("Assignment priority: " + a.getPriority());
-            System.out.println("Assignment category: " + a.getCategory());
         }
     }
 
