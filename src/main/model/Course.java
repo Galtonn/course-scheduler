@@ -39,7 +39,7 @@ public class Course {
         }
     }
 
-    // EFFECTS: removes an assignement from assignments given a name, or does nothing
+    // EFFECTS: removes an assignment from assignments given a name, or does nothing
     public void removeAssignment(String name) {
         assignments.removeIf(Assignment -> Assignment.getName().equals(name));
     }

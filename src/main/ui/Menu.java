@@ -332,15 +332,24 @@ public class Menu {
         System.out.println("-----------------------------------------------------");
         String input = sc.next();
         if (field.equals("grade")) {
-            int g = Integer.valueOf(input);
-            getCourse(courseName).getAssignment(na).changeGrade(g);
+            try {
+                int g = Integer.valueOf(input);
+                getCourse(courseName).getAssignment(na).changeGrade(g);
+                System.out.println("-----------------------------------------------------");
+                System.out.println("Done!");
+            } catch (NumberFormatException e) {
+                System.out.println("-----------------------------------------------------");
+                System.out.println("Value entered is not a number! Please try again");
+            }
         } else if (field.equals("priority")) {
             getCourse(courseName).getAssignment(na).changePriority(input);
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Done!");
         } else if (field.equals("category")) {
             getCourse(courseName).getAssignment(na).changeCategory(input);
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Done!");
         }
-        System.out.println("-----------------------------------------------------");
-        System.out.println("Done!");
     }       
     
     // EFFECTS: prints the options for editing an assignment
