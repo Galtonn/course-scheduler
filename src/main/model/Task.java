@@ -1,10 +1,13 @@
 package model;
 
+// A task represents work that needs to be completed
 public class Task {
+
     String date;
     String note;
     Boolean completed;
 
+    // EFFECTS: creates a task given a date and a note
     public Task(String date, String note) {
         this.date = date;
         this.note = note;

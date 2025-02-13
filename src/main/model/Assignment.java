@@ -1,12 +1,15 @@
 package model;
 
+// An assignment is a type of task that has more properties
 public class Assignment extends Task {
     String name;
     String priority; //(e.g., high, medium, low)
     String category; //(e.g., homework, project, research)
     int grade;
 
+    // EFFECTS: creates an assignment given a name, description, due date, priority, and category and with no initial grade
     public Assignment(String name, String description, String dueDate, String priority, String category) {
+
         super(dueDate, description);
         this.name = name;
         this.priority = priority;
@@ -53,8 +56,11 @@ public class Assignment extends Task {
         return this.category;
     }
 
-    // EFFECTS: returns the grade
-    public int getGrade() {
-        return this.grade;
+    // EFFECTS: returns "N/A" if the grade is 0, otherwise returns string representation of the grade
+    public String getGrade() {
+        if (grade == 0) {
+            return "N/A";
+        }
+        return Integer.toString(this.grade);
     }
 }

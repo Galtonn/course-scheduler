@@ -9,9 +9,11 @@ import model.Assignment;
 import model.Task;
 
 public class Menu {
+
     static HashSet<Course> courses;
     Scanner sc;
 
+    // EFFECTS: creates initial menu when the program run with no courses and prompt
     public Menu() {
         courses = new HashSet<Course>();
         sc = new Scanner(System.in);
@@ -156,6 +158,7 @@ public class Menu {
             System.out.println("Due date: " + a.getDate());
             System.out.println("Assignment priority: " + a.getPriority());
             System.out.println("Assignment category: " + a.getCategory());
+            System.out.println("Assignment grade: " + a.getGrade());
         }
     }
 

@@ -3,11 +3,14 @@ package model;
 import java.util.ArrayList;
 import java.util.HashSet;
 
+// A course has a name and houses a list of tasks and assignments
 public class Course {
+
     String name;
     ArrayList<Task> tasks;
     HashSet<Assignment> assignments;
 
+    // EFFECTS: creates a course given the name with no tasks or assignments
     public Course(String name) {
         this.name = name;
         this.tasks = new ArrayList<Task>();
