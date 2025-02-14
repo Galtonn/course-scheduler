@@ -8,6 +8,8 @@ import model.Course;
 import model.Assignment;
 import model.Task;
 
+import exceptions.NotInRangeException;
+
 public class Menu {
 
     static HashSet<Course> courses;
@@ -331,26 +333,40 @@ public class Menu {
         System.out.println(prompt);
         System.out.println("-----------------------------------------------------");
         String input = sc.next();
-        if (field.equals("grade")) {
-            try {
-                int g = Integer.valueOf(input);
-                getCourse(courseName).getAssignment(na).changeGrade(g);
+        try {
+            if (field.equals("grade")) {
+                updateGrade(input, courseName, na);
+            } else if (field.equals("priority")) {
+                getCourse(courseName).getAssignment(na).changePriority(input);
                 System.out.println("-----------------------------------------------------");
                 System.out.println("Done!");
-            } catch (NumberFormatException e) {
+            } else if (field.equals("category")) {
+                getCourse(courseName).getAssignment(na).changeCategory(input);
                 System.out.println("-----------------------------------------------------");
-                System.out.println("Value entered is not a number! Please try again");
+                System.out.println("Done!");
             }
-        } else if (field.equals("priority")) {
-            getCourse(courseName).getAssignment(na).changePriority(input);
+        } catch (NotInRangeException e) {
             System.out.println("-----------------------------------------------------");
-            System.out.println("Done!");
-        } else if (field.equals("category")) {
-            getCourse(courseName).getAssignment(na).changeCategory(input);
-            System.out.println("-----------------------------------------------------");
-            System.out.println("Done!");
+            System.out.println("Value entered is either greater than 100");
+            System.out.println("or less than 0! Please try again");
         }
     }       
+
+    // EFFECTS: updates the grade of an assignement given the grade, course name, and assignment name
+    private void updateGrade(String input, String courseName, String assignmentName) throws NotInRangeException {
+        try {
+            int g = Integer.valueOf(input);
+            if (g > 100 || g < 0) {
+                throw new NotInRangeException();
+            }
+            getCourse(courseName).getAssignment(assignmentName).changeGrade(g);
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Done!");
+        } catch (NumberFormatException e) {
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Value entered is not a number! Please try again");
+        }
+    }
     
     // EFFECTS: prints the options for editing an assignment
     private void printAssignmentEditMenu() {
