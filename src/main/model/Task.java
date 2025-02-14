@@ -5,7 +5,6 @@ public class Task {
 
     String date;
     String note;
-    Boolean completed;
 
     // EFFECTS: creates a task given a date and a note
     public Task(String date, String note) {
@@ -23,12 +22,6 @@ public class Task {
     // EFFECTS: changes note of this to note
     public void changeNote(String note) {
         this.note = note;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: changes task completion status of this
-    public void changeStatus(Boolean completed) {
-        this.completed = completed;
     }
 
     // EFFECTS: returns the date

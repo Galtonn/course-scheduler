@@ -25,6 +25,5 @@ public class TestTask {
         assertEquals("January 28, 2025", ta.getDate());
         ta.changeNote("Do dishes");
         assertEquals("Do dishes", ta.getNote());
-        ta.changeStatus(true);
     }
 }

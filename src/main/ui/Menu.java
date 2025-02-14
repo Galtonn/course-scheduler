@@ -10,10 +10,11 @@ import model.Task;
 
 import exceptions.NotInRangeException;
 
+// Represents the main menu which opens when the program is first run
 public class Menu {
 
-    static HashSet<Course> courses;
-    Scanner sc;
+    private static HashSet<Course> courses;
+    private Scanner sc;
 
     // EFFECTS: creates initial menu when the program run with no courses and prompt
     public Menu() {
