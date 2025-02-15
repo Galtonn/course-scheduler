@@ -10,7 +10,6 @@ public class Assignment extends Task {
     // EFFECTS: creates an assignment given a name, description, due date,
     //          priority, and category and with no initial grade
     public Assignment(String name, String description, String dueDate, String priority, String category) {
-
         super(dueDate, description);
         this.name = name;
         this.priority = priority;
