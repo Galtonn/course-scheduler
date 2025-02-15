@@ -23,6 +23,7 @@ public class Menu {
         coursePrompt();
     }
 
+    // MODIFIES: courses
     // EFFECTS: asks the user if they want to exit the program, add a course, delete a course, or edit existing course
     private void coursePrompt() {
         while (true) {
@@ -63,6 +64,7 @@ public class Menu {
         System.out.println("-----------------------------------------------------");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for course name and adds the course
     private void addCoursePrompt() {
         System.out.println("-----------------------------------------------------");
@@ -74,6 +76,7 @@ public class Menu {
         System.out.println("Added!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for course name and deletes the course
     private void deleteCoursePrompt() {
         System.out.println("-----------------------------------------------------");
@@ -85,6 +88,7 @@ public class Menu {
         System.out.println("Deleted (if the name wasn't found, nothing was done)!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for course name and presents options for editing the course
     private void editCoursePrompt() {
         System.out.println("-----------------------------------------------------");
@@ -105,6 +109,7 @@ public class Menu {
         }
     }
     
+    // MODIFIES: courses
     // EFFECTS: breaks down the options for editing a course
     private boolean processCourseEditOption(String n, String ans2) {
         if (ans2.equals("A") || ans2.equals("B") || ans2.equals("C")
@@ -121,6 +126,7 @@ public class Menu {
         return false;
     }
     
+    // MODIFIES: courses
     // EFFECTS: edits a course corresponding to the command given
     private void processCourseEditOptionsPart1(String n, String ans2) {
         if (ans2.equals("A")) {
@@ -138,7 +144,7 @@ public class Menu {
         }
     }
     
-    // EFFECTS: edits a course corresponding to the command given
+    // EFFECTS: displays properties of a course corresponding to the command given
     private boolean processCourseEditOptionsPart2(String n, String ans2) {
         if (ans2.equals("G")) {
             viewAssignments(getCourse(n).getAssignments());
@@ -195,6 +201,7 @@ public class Menu {
         System.out.println("-----------------------------------------------------");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for all parameters of an assignment and adds that assignment to course
     private void addAssignmentPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -222,6 +229,7 @@ public class Menu {
         System.out.println("Added assignment!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for all parameters of a task and adds that task to course
     private void addTaskPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -237,6 +245,7 @@ public class Menu {
         System.out.println("Added task!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for name of assignment and deletes it
     private void deleteAssignmentPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -248,6 +257,7 @@ public class Menu {
         System.out.println("Removed assignment (if assignment was not found, nothing was done)!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for name of task and deletes it
     private void deleteTaskPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -260,6 +270,7 @@ public class Menu {
         System.out.println("Removed task (if task was not found, nothing was done)!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for name of assignment and presents options for editing it
     private void editAssignmentPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -274,6 +285,7 @@ public class Menu {
         processAssignmentEditOptions(courseName, na);
     }
     
+    // MODIFIES: courses
     // EFFECTS: edits an assignment based on input command
     private void processAssignmentEditOptions(String courseName, String na) {
         while (true) {
@@ -290,6 +302,7 @@ public class Menu {
         }
     }
     
+    // MODIFIES: courses
     // EFFECTS: breaks down the options for editing an assignment
     private void processAssignmentEditOptionsPart1(String courseName, String na, String op) {
         System.out.println("-----------------------------------------------------");
@@ -313,6 +326,7 @@ public class Menu {
         System.out.println("Done!");
     }
     
+    // MODIFIES: courses
     // EFFECTS: breaks down the options for editing an assignment
     private void processAssignmentEditOptionsPart2(String courseName, String na, String op) {
         System.out.println("-----------------------------------------------------");
@@ -329,6 +343,7 @@ public class Menu {
         }
     }
     
+    // MODIFIES: courses
     // EFFECTS: updates an assignment's field(s) on user prompt
     private void updateAssignmentField(String courseName, String na, String prompt, String field) {
         System.out.println(prompt);
@@ -353,6 +368,7 @@ public class Menu {
         }
     }       
 
+    // MODIFIES: courses
     // EFFECTS: updates the grade of an assignement given the grade, course name, and assignment name
     private void updateGrade(String input, String courseName, String assignmentName) throws NotInRangeException {
         try {
@@ -385,6 +401,7 @@ public class Menu {
         System.out.println("-----------------------------------------------------");
     }
     
+    // MODIFIES: courses
     // EFFECTS: prompts for name of task and presents options for editing it
     private void editTaskPrompt(String courseName) {
         System.out.println("-----------------------------------------------------");
@@ -400,6 +417,7 @@ public class Menu {
         processTaskEditOptions(courseName, num);
     }
     
+    // MODIFIES: courses
     // EFFECTS: edits a task based on input command
     private void processTaskEditOptions(String courseName, int num) {
         while (true) {
