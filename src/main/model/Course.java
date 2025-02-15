@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-// A course has a name and houses a list of tasks and assignments
+// A course has a name and contains a list of tasks and assignments
 public class Course {
 
     String name;
@@ -17,13 +17,13 @@ public class Course {
         this.assignments = new HashSet<Assignment>();
     }
 
-    // MODIFIES: tasks
+    // MODIFIES: this
     // EFFECTS: adds a task to tasks given a date and a note
     public void addTask(String date, String note) {
         this.tasks.add(new Task(date, note));
     }
 
-    // MODIFIES: assignments
+    // MODIFIES: this
     // EFFECTS: adds an assignment to assignments given a name, a description, a due date, priority, and category
     //          If assignment added is a duplicate, the new one replaces the old one
     public void addAssignment(String name, String description, String dueDate, String priority, String category) {
@@ -39,14 +39,15 @@ public class Course {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: removes an assignment from assignments given a name, or does nothing
     public void removeAssignment(String name) {
-        assignments.removeIf(Assignment -> Assignment.getName().equals(name));
+        this.assignments.removeIf(Assignment -> Assignment.getName().equals(name));
     }
 
     // EFFECT: returns true if an assignment of the given name is in assignments, otherwise false
     public Boolean hasAssignment(String name) {
-        for (Assignment a : assignments) {
+        for (Assignment a : this.assignments) {
             if (a.getName().equals(name)) {
                 return true;
             }
@@ -56,7 +57,7 @@ public class Course {
 
     // EFFECT: returns true if a task at the given index is in tasks, otherwise false
     public Boolean hasTask(int num) {
-        return num >= 0 && num < tasks.size();
+        return num >= 0 && num < this.tasks.size();
     }
 
     // MODIFIES: this
@@ -72,7 +73,7 @@ public class Course {
 
     // EFFECTS: returns an assignment in assignments given a name, or returns null
     public Assignment getAssignment(String name) {
-        for (Assignment a : assignments) {
+        for (Assignment a : this.assignments) {
             if (a.getName().equals(name)) {
                 return a;
             }
@@ -82,16 +83,16 @@ public class Course {
 
     // EFFECTS: returns a task in tasks given a number
     public Task getTask(int num) {
-        return tasks.get(num);
+        return this.tasks.get(num);
     }
 
     // EFFECTS: returns tasks
     public ArrayList<Task> getTasks() {
-        return tasks;
+        return this.tasks;
     }
 
     // EFFECTS: returns assignments
     public HashSet<Assignment> getAssignments() {
-        return assignments;
+        return this.assignments;
     }
 }

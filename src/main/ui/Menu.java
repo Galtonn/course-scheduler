@@ -263,11 +263,16 @@ public class Menu {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the number of the task to delete:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
-        int num = Integer.valueOf(na) - 1;
-        getCourse(courseName).removeTask(num);
-        System.out.println("-----------------------------------------------------");
-        System.out.println("Removed task (if task was not found, nothing was done)!");
+        try {
+            String na = sc.next();
+            int num = Integer.valueOf(na) - 1;
+            getCourse(courseName).removeTask(num);
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Removed task (if task was not found, nothing was done)!");
+        } catch (NumberFormatException e) {
+            System.out.println("-----------------------------------------------------");
+            System.out.println("Value entered is not a number! Please try again");
+        }
     }
     
     // MODIFIES: courses
@@ -299,6 +304,7 @@ public class Menu {
                     break;
                 }
             }
+            break;
         }
     }
     
@@ -408,17 +414,23 @@ public class Menu {
         System.out.println("Please enter the number of the task:");
         System.out.println("-----------------------------------------------------");
         String na = sc.next();
-        int num = Integer.valueOf(na) - 1;
-        if (!getCourse(courseName).hasTask(num)) {
+        try {
+            int num = Integer.valueOf(na) - 1;
+            if (!getCourse(courseName).hasTask(num)) {
+                System.out.println("-----------------------------------------------------");
+                System.out.println("Name not found. Please try again!");
+                return;
+            }
+            processTaskEditOptions(courseName, num);
+        } catch (NumberFormatException e) {
             System.out.println("-----------------------------------------------------");
-            System.out.println("Name not found. Please try again!");
-            return;
+            System.out.println("Value entered is not a number! Please try again");
         }
-        processTaskEditOptions(courseName, num);
     }
     
     // MODIFIES: courses
     // EFFECTS: edits a task based on input command
+    @SuppressWarnings("methodlength")
     private void processTaskEditOptions(String courseName, int num) {
         while (true) {
             printTaskEditMenu();
@@ -429,12 +441,14 @@ public class Menu {
                 System.out.println("-----------------------------------------------------");
                 String nam = sc.next();
                 getCourse(courseName).getTask(num).changeDate(nam);
+                System.out.println("-----------------------------------------------------");
                 System.out.println("Done!");
             } else if (op.equals("B")) {
                 System.out.println("What is the new note of the task?");
                 System.out.println("-----------------------------------------------------");
                 String nam = sc.next();
                 getCourse(courseName).getTask(num).changeNote(nam);
+                System.out.println("-----------------------------------------------------");
                 System.out.println("Done!");
             } else if (op.equals("C")) {
                 System.out.println("Returning to course...");
@@ -442,6 +456,7 @@ public class Menu {
             } else {
                 System.out.println("Invalid option. Please try again!");
             }
+            break;
         }
     }
     
