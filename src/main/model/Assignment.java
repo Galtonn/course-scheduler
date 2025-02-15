@@ -7,7 +7,8 @@ public class Assignment extends Task {
     String category; //(e.g., homework, project, research)
     int grade;
 
-    // EFFECTS: creates an assignment given a name, description, due date, priority, and category and with no initial grade
+    // EFFECTS: creates an assignment given a name, description, due date,
+    //          priority, and category and with no initial grade
     public Assignment(String name, String description, String dueDate, String priority, String category) {
 
         super(dueDate, description);
