@@ -27,3 +27,5 @@ one site. This will reduce confusion of both students and lecturers when finding
 - As a user, I want to be able to add new assignments by setting a date, adding a note, giving it a name, priority, and category and these could be modified if I wanted
 - As a user, I want to be able to delete tasks and assignments
 - As a user, I want to be able to view all of my tasks and assignments
+- As a user, I want to be able to save all of my currently added courses
+- As a user, I want to be able to load all of my saved courses
