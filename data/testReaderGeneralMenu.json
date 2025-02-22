@@ -1,0 +1,54 @@
+{
+    "courses": [
+        {
+            "name": "Physics 101",
+            "assignments": [
+                {
+                    "name": "Homework 1",
+                    "description": "Solve problems on Newton's Laws",
+                    "date": "2025-03-10",
+                    "priority": "High",
+                    "category": "Homework",
+                    "grade": 0
+                },
+                {
+                    "name": "Lab Report 2",
+                    "description": "Write a report on projectile motion",
+                    "date": "2025-03-15",
+                    "priority": "Medium",
+                    "category": "Lab Report",
+                    "grade": 0
+                }
+            ],
+            "tasks": [
+                {
+                    "date": "2025-02-25",
+                    "note": "Review lecture notes on kinematics"
+                },
+                {
+                    "date": "2025-03-05",
+                    "note": "Start working on Homework 1"
+                }
+            ]
+        },
+        {
+            "name": "Calculus I",
+            "assignments": [
+                {
+                    "name": "Quiz 1",
+                    "description": "Limits and Continuity",
+                    "date": "2025-03-08",
+                    "priority": "High",
+                    "category": "Quiz",
+                    "grade": 0
+                }
+            ],
+            "tasks": [
+                {
+                    "date": "2025-03-01",
+                    "note": "Practice differentiation problems"
+                }
+            ]
+        }
+    ]
+}

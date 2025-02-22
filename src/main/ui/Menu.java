@@ -483,7 +483,7 @@ public class Menu {
     // MODIFIES: courses
     // EFFECTS: adds a new course to courses with the given name
     //          If course added is a duplicate, the new one replaces the old one
-    private void addCourse(String name) {
+    public void addCourse(String name) {
         courses.add(new Course(name));
     }
 
@@ -511,5 +511,21 @@ public class Menu {
             }
         }
         return null;
+    }
+
+    // EFFECTS: returns the current number of added courses
+    public int numCourses() {
+        return courses.size();
+    }
+
+    // EFFECT: returns courses
+    public HashSet<Course> getCourses() {
+        return courses;
+    }
+
+    // MODIFIES: courses
+    // EFFECT: sets courses to cs
+    public static void setCourses(HashSet<Course> cs) {
+        courses = cs;
     }
 }

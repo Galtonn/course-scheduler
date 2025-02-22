@@ -61,7 +61,7 @@ public class JsonReader {                                                     //
 
     // MODIFIES: mn
     // EFFECTS: parses course from JSON object and adds it to workroom
-    private void addThingy(Menu mn, JSONObject jsonObject) {
+    private void addCourse(Menu mn, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         Category category = Category.valueOf(jsonObject.getString("category"));
         Thingy thingy = new Thingy(name, category);
