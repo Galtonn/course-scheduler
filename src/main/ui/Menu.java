@@ -1,30 +1,51 @@
 package ui;
 
 import java.util.HashSet;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import model.Course;
 import model.Assignment;
 import model.Task;
-
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import persistence.Writable;
 import exceptions.NotInRangeException;
 
 // Represents the main menu which opens when the program is first run
-public class Menu {
+public class Menu implements Writable {
 
+    private static final String JSON_STORE = "./data/menu.json";
     private static HashSet<Course> courses;
     private Scanner sc;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: creates initial menu when the program run with no courses and prompt
-    public Menu() {
+    public Menu() throws FileNotFoundException {
         courses = new HashSet<Course>();
         sc = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         coursePrompt();
+    }
+
+    // EFFECTS: creates menu with no courses
+    public Menu(String placeHolder) throws FileNotFoundException {
+        courses = new HashSet<Course>();
+        sc = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     // MODIFIES: courses
     // EFFECTS: asks the user if they want to exit the program, add a course, delete a course, or edit existing course
+    @SuppressWarnings("methodlength")
     private void coursePrompt() {
         while (true) {
             printMainMenu();
@@ -38,6 +59,10 @@ public class Menu {
             } else if (ans.equals("D")) {
                 viewCoursesPrompt();
             } else if (ans.equals("E")) {
+                saveMenu();
+            } else if (ans.equals("F")) {
+                loadMenu();
+            } else if (ans.equals("G")) {
                 System.out.println("-----------------------------------------------------");
                 System.out.println("Have a nice day!");
                 break;
@@ -58,7 +83,9 @@ public class Menu {
         System.out.println("B) Delete a course");
         System.out.println("C) Edit existing course");
         System.out.println("D) View courses so far");
-        System.out.println("E) Exit the program");
+        System.out.println("E) Save courses");
+        System.out.println("F) Load courses");
+        System.out.println("G) Exit the program");
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter a letter corresponding to an option");
         System.out.println("-----------------------------------------------------");
@@ -478,13 +505,44 @@ public class Menu {
         for (Course c : courses) {
             System.out.println(c.getName());
         }
-    }    
+    }  
+    
+    // EFFECTS: saves the menu to file
+    private void saveMenu() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(this);
+            jsonWriter.close();
+            System.out.println("Saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads menu from file
+    private void loadMenu() {
+        try {
+            Menu loadedMenu = jsonReader.read();
+            courses = loadedMenu.getCourses();
+            System.out.println("Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
 
     // MODIFIES: courses
     // EFFECTS: adds a new course to courses with the given name
     //          If course added is a duplicate, the new one replaces the old one
     public void addCourse(String name) {
         courses.add(new Course(name));
+    }
+
+    // MODIFIES: courses
+    // EFFECTS: adds a new course to courses
+    //          If course added is a duplicate, the new one replaces the old one
+    public void addCourse(Course course) {
+        courses.add(course);
     }
 
     // MODIFIES: courses
@@ -527,5 +585,23 @@ public class Menu {
     // EFFECT: sets courses to cs
     public static void setCourses(HashSet<Course> cs) {
         courses = cs;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("courses", coursesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns courses in this menu as a JSON array
+    private JSONArray coursesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Course c : courses) {
+            jsonArray.put(c.toJson());
+        }
+
+        return jsonArray;
     }
 }

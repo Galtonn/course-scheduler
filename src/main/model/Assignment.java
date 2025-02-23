@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 // An assignment is a type of task that has more properties
 public class Assignment extends Task {
     String name;
@@ -62,5 +64,17 @@ public class Assignment extends Task {
             return "N/A";
         }
         return Integer.toString(this.grade);
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", this.name);
+        json.put("note", this.note);
+        json.put("date", this.date);
+        json.put("priority", this.priority);
+        json.put("category", this.category);
+        json.put("grade", this.grade);
+        return json;
     }
 }

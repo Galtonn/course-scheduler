@@ -5,6 +5,7 @@ import model.Course;
 import model.Task;
 import ui.Menu;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -27,7 +28,7 @@ public class JsonReader {                                                     //
     public Menu read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseWorkRoom(jsonObject);
+        return parseMenu(jsonObject);
     }
 
     // EFFECTS: reads source file as string and returns it
@@ -42,29 +43,60 @@ public class JsonReader {                                                     //
     }
 
     // EFFECTS: parses menu from JSON object and returns it
-    private Menu parseMenu(JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        WorkRoom wr = new WorkRoom(name);
-        addThingies(wr, jsonObject);
-        return wr;
+    private Menu parseMenu(JSONObject jsonObject) throws FileNotFoundException {
+        Menu mn = new Menu("placeHolder");
+        addCourses(mn, jsonObject);
+        return mn;
     }
 
     // MODIFIES: mn
     // EFFECTS: parses courses from JSON object and adds them to menu
     private void addCourses(Menu mn, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("thingies");
+        JSONArray jsonArray = jsonObject.getJSONArray("courses");
         for (Object json : jsonArray) {
-            JSONObject nextThingy = (JSONObject) json;
-            addThingy(wr, nextThingy);
+            JSONObject nextCourse = (JSONObject) json;
+            addCourse(mn, nextCourse);
         }
     }
 
     // MODIFIES: mn
-    // EFFECTS: parses course from JSON object and adds it to workroom
+    // EFFECTS: parses course from JSON object and adds it to menu
     private void addCourse(Menu mn, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
-        Category category = Category.valueOf(jsonObject.getString("category"));
-        Thingy thingy = new Thingy(name, category);
-        wr.addThingy(thingy);
+        Course course = new Course(name);
+    
+        addAssignmentsToCourse(course, jsonObject.getJSONArray("assignments"));
+        addTasksToCourse(course, jsonObject.getJSONArray("tasks"));
+    
+        mn.addCourse(course);
+    }
+    
+    // MODIFIES: course
+    // Parses assignments from JSON and adds them to the course
+    private void addAssignmentsToCourse(Course course, JSONArray assignmentsArray) {
+        for (int i = 0; i < assignmentsArray.length(); i++) {
+            JSONObject assignmentObj = assignmentsArray.getJSONObject(i);
+            String name = assignmentObj.getString("name");
+            String note = assignmentObj.getString("note");
+            String date = assignmentObj.getString("date");
+            String priority = assignmentObj.getString("priority");
+            String category = assignmentObj.getString("category");
+            int grade = assignmentObj.getInt("grade");
+            Assignment assignment = new Assignment(name, note, date, priority, category);
+            assignment.changeGrade(grade);
+            course.addAssignment(assignment);
+        }
+    }
+    
+    // MODIFIES: course
+    // Parses tasks from JSON and adds them to the course
+    private void addTasksToCourse(Course course, JSONArray tasksArray) {
+        for (int i = 0; i < tasksArray.length(); i++) {
+            JSONObject taskObj = tasksArray.getJSONObject(i);
+            String date = taskObj.getString("date");
+            String note = taskObj.getString("note");
+            Task task = new Task(date, note);
+            course.addTask(task);
+        }
     }
 }

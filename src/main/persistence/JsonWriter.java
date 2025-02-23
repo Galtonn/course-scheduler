@@ -26,7 +26,7 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of menu to file
     public void write(Menu mn) {
-        JSONObject json = wr.toJson();
+        JSONObject json = mn.toJson();
         saveToFile(json.toString(TAB));
     }
 

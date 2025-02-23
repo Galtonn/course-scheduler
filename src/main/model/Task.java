@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // A task represents work that needs to be completed
-public class Task {
+public class Task implements Writable {
 
     String date;
     String note;
@@ -32,5 +36,13 @@ public class Task {
     // EFFECTS: returns the note
     public String getNote() {
         return this.note;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("date", this.date);
+        json.put("note", this.note);
+        return json;
     }
 }

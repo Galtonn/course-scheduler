@@ -3,8 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.HashSet;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // A course has a name and contains a list of tasks and assignments
-public class Course {
+public class Course implements Writable {
 
     String name;
     ArrayList<Task> tasks;
@@ -24,10 +29,22 @@ public class Course {
     }
 
     // MODIFIES: this
+    // EFFECTS: adds a task to tasks
+    public void addTask(Task task) {
+        this.tasks.add(task);
+    }
+
+    // MODIFIES: this
     // EFFECTS: adds an assignment to assignments given a name, a description, a due date, priority, and category
     //          If assignment added is a duplicate, the new one replaces the old one
     public void addAssignment(String name, String description, String dueDate, String priority, String category) {
         this.assignments.add(new Assignment(name, description, dueDate, priority, category));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds an assignment to assignments
+    public void addAssignment(Assignment assignment) {
+        this.assignments.add(assignment);
     }
 
     // REQUIRES: i >= 0
@@ -94,5 +111,32 @@ public class Course {
     // EFFECTS: returns assignments
     public HashSet<Assignment> getAssignments() {
         return this.assignments;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", this.name);
+        json.put("assignments", assignmentsToJson());
+        json.put("tasks", tasksToJson());
+        return json;
+    }
+
+    // EFFECTS: Converts assignments list to a JSONArray
+    private JSONArray assignmentsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Assignment assignment : assignments) {
+            jsonArray.put(assignment.toJson());
+        }
+        return jsonArray;
+    }
+
+    // EFFECTS: Converts tasks list to a JSONArray
+    private JSONArray tasksToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Task task : tasks) {
+            jsonArray.put(task.toJson());
+        }
+        return jsonArray;
     }
 }
