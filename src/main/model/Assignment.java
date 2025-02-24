@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Objects;
+
 import org.json.JSONObject;
 
 // An assignment is a type of task that has more properties
@@ -76,5 +78,22 @@ public class Assignment extends Task {
         json.put("category", this.category);
         json.put("grade", this.grade);
         return json;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Assignment assignment = (Assignment) obj;
+        return Objects.equals(this.name, assignment.name) &&
+               Objects.equals(this.note, assignment.note) &&
+               Objects.equals(this.date, assignment.date) &&
+               Objects.equals(this.priority, assignment.priority) &&
+               Objects.equals(this.category, assignment.category);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.name, this.note, this.date, this.priority, this.category);
     }
 }

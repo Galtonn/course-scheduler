@@ -44,7 +44,7 @@ public class JsonReader {                                                     //
 
     // EFFECTS: parses menu from JSON object and returns it
     private Menu parseMenu(JSONObject jsonObject) throws FileNotFoundException {
-        Menu mn = new Menu("placeHolder");
+        Menu mn = new Menu();
         addCourses(mn, jsonObject);
         return mn;
     }

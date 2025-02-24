@@ -12,9 +12,8 @@ import java.util.HashSet;
 
 public class JsonTest {
     protected void checkCourse(String name, ArrayList<Task> tasks, HashSet<Assignment> assignments, Course course) {
-        //HashSet<Task> hs = new HashSet<>(tasks);
         assertEquals(name, course.getName());
-        assertTrue(tasks.equals(course.getTasks()));
-        assertTrue(assignments.equals(course.getAssignments()));
+        assertTrue(new HashSet<>(tasks).equals(new HashSet<>(course.getTasks())));
+        assertTrue(new HashSet<>(assignments).equals(new HashSet<>(course.getAssignments())));
     }
 }

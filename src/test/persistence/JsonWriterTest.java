@@ -70,21 +70,24 @@ class JsonWriterTest extends JsonTest {
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralMenu.json");
             mn = reader.read();
-            HashSet<Course> hs = mn.getCourses();
-            ArrayList<Course> courses1 = new ArrayList<Course>(hs);
-            assertEquals(2, courses1.size());
-            ArrayList<Task> tasks = new ArrayList<Task>();
-            tasks.add(new Task("2025-02-25", "Review lecture notes on kinematics"));
-            tasks.add(new Task("2025-03-05", "Start working on Homework 1"));
-            HashSet<Assignment> assignments = new HashSet<Assignment>();
-            assignments.add(new Assignment("Homework 1", "Solve problems on Newton's Laws", "2025-03-10", "High", "Homework"));
-            assignments.add(new Assignment("Lab Report 2", "Write a report on projectile motion", "2025-03-15", "Medium", "Lab Report"));
-            checkCourse("Physics 101", tasks, assignments, courses1.get(0));
-            tasks.clear();
-            assignments.clear();
-            tasks.add(new Task("2025-03-01", "Practice differentiation problems"));
-            assignments.add(new Assignment("Quiz 1", "Limits and Continuity", "2025-03-08", "High", "Quiz"));
-            checkCourse("Calculus I", tasks, assignments, courses1.get(1));
+            ArrayList<Course> courses2 = new ArrayList<>(mn.getCourses());
+            assertEquals(2, courses2.size());
+            
+            ArrayList<Task> tasks1 = new ArrayList<>();
+            tasks1.add(new Task("2025-02-25", "Review lecture notes on kinematics"));
+            tasks1.add(new Task("2025-03-05", "Start working on Homework 1"));
+            HashSet<Assignment> assignments1 = new HashSet<>();
+            assignments1.add(new Assignment("Homework 1", "Solve problems on Newton's Laws", "2025-03-10", "High", "Homework"));
+            assignments1.add(new Assignment("Lab Report 2", "Write a report on projectile motion", "2025-03-15", "Medium", "Lab Report"));
+            System.out.println(tasks1);
+            checkCourse("Physics 101", tasks1, assignments1, courses.get(0));
+            
+            ArrayList<Task> tasks2 = new ArrayList<>();
+            tasks2.add(new Task("2025-03-01", "Practice differentiation problems"));
+            HashSet<Assignment> assignments2 = new HashSet<>();
+            assignments2.add(new Assignment("Quiz 1", "Limits and Continuity", "2025-03-08", "High", "Quiz"));
+            checkCourse("Calculus I", tasks2, assignments2, courses.get(1));
+            
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }

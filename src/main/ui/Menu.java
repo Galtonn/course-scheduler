@@ -26,17 +26,8 @@ public class Menu implements Writable {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
-    // EFFECTS: creates initial menu when the program run with no courses and prompt
-    public Menu() throws FileNotFoundException {
-        courses = new HashSet<Course>();
-        sc = new Scanner(System.in);
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
-        coursePrompt();
-    }
-
     // EFFECTS: creates menu with no courses
-    public Menu(String placeHolder) throws FileNotFoundException {
+    public Menu() throws FileNotFoundException {
         courses = new HashSet<Course>();
         sc = new Scanner(System.in);
         jsonWriter = new JsonWriter(JSON_STORE);
@@ -46,10 +37,10 @@ public class Menu implements Writable {
     // MODIFIES: courses
     // EFFECTS: asks the user if they want to exit the program, add a course, delete a course, or edit existing course
     @SuppressWarnings("methodlength")
-    private void coursePrompt() {
+    public void startCoursePrompt() {
         while (true) {
             printMainMenu();
-            String ans = sc.next();
+            String ans = sc.nextLine();
             if (ans.equals("A")) {
                 addCoursePrompt();
             } else if (ans.equals("B")) {
@@ -97,7 +88,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("What is the name of the course to add?");
         System.out.println("-----------------------------------------------------");
-        String n = sc.next();
+        String n = sc.nextLine();
         addCourse(n);
         System.out.println("-----------------------------------------------------");
         System.out.println("Added!");
@@ -109,7 +100,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("What is the name of the course to delete?");
         System.out.println("-----------------------------------------------------");
-        String n = sc.next();
+        String n = sc.nextLine();
         deleteCourse(n);
         System.out.println("-----------------------------------------------------");
         System.out.println("Deleted (if the name wasn't found, nothing was done)!");
@@ -121,7 +112,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("What is the name of the course?");
         System.out.println("-----------------------------------------------------");
-        String n = sc.next();
+        String n = sc.nextLine();
         if (!coursesContains(n)) {
             System.out.println("-----------------------------------------------------");
             System.out.println("Course not found! Please try again!");
@@ -129,7 +120,7 @@ public class Menu implements Writable {
         }
         while (true) {
             printCourseEditMenu();
-            String ans2 = sc.next();
+            String ans2 = sc.nextLine();
             if (processCourseEditOption(n, ans2)) {
                 break;
             }
@@ -234,23 +225,23 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the name of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
+        String na = sc.nextLine();
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the description of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String d = sc.next();
+        String d = sc.nextLine();
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the due date of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String dd = sc.next();
+        String dd = sc.nextLine();
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the priority of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String p = sc.next();
+        String p = sc.nextLine();
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the category of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String ca = sc.next();
+        String ca = sc.nextLine();
         getCourse(courseName).addAssignment(na, d, dd, p, ca);
         System.out.println("-----------------------------------------------------");
         System.out.println("Added assignment!");
@@ -262,11 +253,11 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the the note for the task:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
+        String na = sc.nextLine();
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the date of the task:");
         System.out.println("-----------------------------------------------------");
-        String dd = sc.next();
+        String dd = sc.nextLine();
         getCourse(courseName).addTask(dd, na);
         System.out.println("-----------------------------------------------------");
         System.out.println("Added task!");
@@ -278,7 +269,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the name of the assignment to delete:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
+        String na = sc.nextLine();
         getCourse(courseName).removeAssignment(na);
         System.out.println("-----------------------------------------------------");
         System.out.println("Removed assignment (if assignment was not found, nothing was done)!");
@@ -291,7 +282,7 @@ public class Menu implements Writable {
         System.out.println("Please enter the number of the task to delete:");
         System.out.println("-----------------------------------------------------");
         try {
-            String na = sc.next();
+            String na = sc.nextLine();
             int num = Integer.valueOf(na) - 1;
             getCourse(courseName).removeTask(num);
             System.out.println("-----------------------------------------------------");
@@ -308,7 +299,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the name of the assignment:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
+        String na = sc.nextLine();
         if (!getCourse(courseName).hasAssignment(na)) {
             System.out.println("-----------------------------------------------------");
             System.out.println("Name not found. Please try again!");
@@ -322,7 +313,7 @@ public class Menu implements Writable {
     private void processAssignmentEditOptions(String courseName, String na) {
         while (true) {
             printAssignmentEditMenu();
-            String op = sc.next();
+            String op = sc.nextLine();
             if (op.equals("A") || op.equals("B") || op.equals("C")) {
                 processAssignmentEditOptionsPart1(courseName, na, op);
             } else {
@@ -342,17 +333,17 @@ public class Menu implements Writable {
         if (op.equals("A")) {
             System.out.println("What is the new name of the assignment?");
             System.out.println("-----------------------------------------------------");
-            String nam = sc.next();
+            String nam = sc.nextLine();
             getCourse(courseName).getAssignment(na).changeName(nam);
         } else if (op.equals("B")) {
             System.out.println("What is the new description of the assignment?");
             System.out.println("-----------------------------------------------------");
-            String nam = sc.next();
+            String nam = sc.nextLine();
             getCourse(courseName).getAssignment(na).changeNote(nam);
         } else if (op.equals("C")) {
             System.out.println("What is the new due date of the assignment?");
             System.out.println("-----------------------------------------------------");
-            String nam = sc.next();
+            String nam = sc.nextLine();
             getCourse(courseName).getAssignment(na).changeDate(nam);
         }
         System.out.println("-----------------------------------------------------");
@@ -381,7 +372,7 @@ public class Menu implements Writable {
     private void updateAssignmentField(String courseName, String na, String prompt, String field) {
         System.out.println(prompt);
         System.out.println("-----------------------------------------------------");
-        String input = sc.next();
+        String input = sc.nextLine();
         try {
             if (field.equals("grade")) {
                 updateGrade(input, courseName, na);
@@ -440,7 +431,7 @@ public class Menu implements Writable {
         System.out.println("-----------------------------------------------------");
         System.out.println("Please enter the number of the task:");
         System.out.println("-----------------------------------------------------");
-        String na = sc.next();
+        String na = sc.nextLine();
         try {
             int num = Integer.valueOf(na) - 1;
             if (!getCourse(courseName).hasTask(num)) {
@@ -461,19 +452,19 @@ public class Menu implements Writable {
     private void processTaskEditOptions(String courseName, int num) {
         while (true) {
             printTaskEditMenu();
-            String op = sc.next();
+            String op = sc.nextLine();
             System.out.println("-----------------------------------------------------");
             if (op.equals("A")) {
                 System.out.println("What is the new date of the task?");
                 System.out.println("-----------------------------------------------------");
-                String nam = sc.next();
+                String nam = sc.nextLine();
                 getCourse(courseName).getTask(num).changeDate(nam);
                 System.out.println("-----------------------------------------------------");
                 System.out.println("Done!");
             } else if (op.equals("B")) {
                 System.out.println("What is the new note of the task?");
                 System.out.println("-----------------------------------------------------");
-                String nam = sc.next();
+                String nam = sc.nextLine();
                 getCourse(courseName).getTask(num).changeNote(nam);
                 System.out.println("-----------------------------------------------------");
                 System.out.println("Done!");
