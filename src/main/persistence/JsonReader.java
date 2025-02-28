@@ -14,8 +14,10 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+// SOURCE: JSON Serialization Demo
+
 // Represents a reader that reads menu from JSON data stored in file
-public class JsonReader {                                                     // INCLUDE CITATIONS FOR PERSISTEBNCE CLASSES
+public class JsonReader {
     private String source;
 
     // EFFECTS: constructs reader to read from source file

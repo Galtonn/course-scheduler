@@ -50,11 +50,15 @@ public class Task implements Writable {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
         Task task = (Task) obj;
-        return Objects.equals(this.date, task.date) &&
-               Objects.equals(this.note, task.note);
+        return Objects.equals(this.date, task.date)
+               && Objects.equals(this.note, task.note);
     }
 
     @Override

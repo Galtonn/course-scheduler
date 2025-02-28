@@ -82,14 +82,18 @@ public class Assignment extends Task {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
         Assignment assignment = (Assignment) obj;
-        return Objects.equals(this.name, assignment.name) &&
-               Objects.equals(this.note, assignment.note) &&
-               Objects.equals(this.date, assignment.date) &&
-               Objects.equals(this.priority, assignment.priority) &&
-               Objects.equals(this.category, assignment.category);
+        return Objects.equals(this.name, assignment.name)
+               && Objects.equals(this.note, assignment.note)
+               && Objects.equals(this.date, assignment.date)
+               && Objects.equals(this.priority, assignment.priority)
+               && Objects.equals(this.category, assignment.category);
     }
 
     @Override

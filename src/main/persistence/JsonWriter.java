@@ -5,6 +5,8 @@ import org.json.JSONObject;
 
 import java.io.*;
 
+// SOURCE: JSON Serialization Demo
+
 // Represents a writer that writes JSON representation of workroom to file
 public class JsonWriter {
     private static final int TAB = 4;
