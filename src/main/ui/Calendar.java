@@ -10,6 +10,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.time.*;
 
+// represents a calendar that exists inside a course with the option to add assignments and tasks
 public class Calendar extends JPanel {
     private JTable calendarTable;
     private DefaultTableModel calendarModel;
@@ -18,6 +19,8 @@ public class Calendar extends JPanel {
     private Course selectedCourse;
     private JPanel tasksAssignmentsPanel;
 
+    // EFFECTS: constructs a calendar by displaying the current month, option to navigate between months
+    //          and the option to add assignments and tasks on specific dates
     public Calendar() {
         setLayout(new BorderLayout());
         currentYearMonth = YearMonth.now();
@@ -66,14 +69,19 @@ public class Calendar extends JPanel {
         refreshCalendar();
     }
 
+    // MODIFIES: selectedCourse
+    // EFFECTS: sets the current course that you are in to given course
     public void setSelectedCourse(Course course) {
         this.selectedCourse = course;
     }
 
+    // MODIFIES: tasksAssignmentsPanel
+    // EFFECTS: sets the panel containing tasks and assignments to the given panel
     public void setTasksAssignmentsPanel(JPanel panel) {
         this.tasksAssignmentsPanel = panel;
     }
 
+    // EFFECTS: displays the options for adding a task or assignment
     private void showAddOptions(LocalDate date, int row, int col) {
         JPanel panel = new JPanel();
         JButton addAssignmentButton = new JButton("Add Assignment");
@@ -89,6 +97,9 @@ public class Calendar extends JPanel {
         JOptionPane.showMessageDialog(this, panel, "Select Task/Assignment", JOptionPane.PLAIN_MESSAGE);
     }
 
+    // MODIFIES: selectedCourse
+    // EFFECTS: prompts the user for a name, description, priority, and category and adds a new assignment of those
+    //          properties to selectedCourse's assignments
     private void addAssignment(LocalDate date, int row, int col) {
         JTextField nameField = new JTextField(20);
         JTextField descriptionField = new JTextField(20);
@@ -115,11 +126,13 @@ public class Calendar extends JPanel {
 
             Assignment assignment = new Assignment(name, description, date.toString(), priority, category);
             selectedCourse.addAssignment(assignment);
-            refreshTasksAssignments();
             highlightSelectedDate(row, col);
         }
+        refreshTasksAssignments();
     }
 
+    // MODIFIES: selectedCourse
+    // EFFECTS: prompts the user for a task note and adds a new task of that property to selectedCourse's tasks
     private void addTask(LocalDate date, int row, int col) {
         JTextField noteField = new JTextField(20);
 
@@ -133,11 +146,12 @@ public class Calendar extends JPanel {
             String note = noteField.getText();
             Task task = new Task(date.toString(), note);
             selectedCourse.addTask(task);
-            refreshTasksAssignments();
             highlightSelectedDate(row, col);
         }
+        refreshTasksAssignments();
     }
 
+    // EFFECTS: refreshes the tasks and assignments in the selectedCourse
     private void refreshTasksAssignments() {
         tasksAssignmentsPanel.removeAll();
         for (Task task : selectedCourse.getTasks()) {
@@ -152,6 +166,7 @@ public class Calendar extends JPanel {
         tasksAssignmentsPanel.repaint();
     }
 
+    // EFFECTS: highlights the date that the cursor selects
     private void highlightSelectedDate(int row, int col) {
         // Highlight the selected date on the calendar
         calendarTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -160,6 +175,7 @@ public class Calendar extends JPanel {
         calendarTable.repaint(); // Refresh the table view
     }
 
+    // EFFECTS: refreshes the entire calendar
     private void refreshCalendar() {
         calendarModel.setRowCount(0);
         monthLabel.setText(currentYearMonth.getMonth() + " " + currentYearMonth.getYear());
@@ -191,12 +207,11 @@ public class Calendar extends JPanel {
         }
     }
 
+    // EFFECTS: changes the current month given a number representing the new month
     private void changeMonth(int change) {
         currentYearMonth = currentYearMonth.plusMonths(change);
         refreshCalendar();
     }
-
-    // Add missing getter methods
 
     public int getSelectedRow() {
         return calendarTable.getSelectedRow();

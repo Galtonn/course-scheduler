@@ -17,6 +17,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
 
+// Represents the main frame that manages everything to do courses
 public class CourseManager extends JFrame implements Writable {
     private JPanel mainPanel;
     private JPanel coursePanel;
@@ -34,6 +35,7 @@ public class CourseManager extends JFrame implements Writable {
 
     private HashSet<Course> courses = new HashSet<>();
 
+    // EFFECTS: if generateFrame then constructs an initial frame that contains options for courses
     public CourseManager(boolean generateFrame) throws FileNotFoundException {
         if (generateFrame) {
             setTitle("Course Manager");
@@ -64,6 +66,7 @@ public class CourseManager extends JFrame implements Writable {
         }
     }
 
+    // EFFECTS: sets up the initial main menu with buttons for adding a course, and saving/loading courses
     private void setupMainMenu() throws FileNotFoundException {
         JButton addCourseButton = new JButton("Add Course");
         addCourseButton.addActionListener(e -> addCourse());
@@ -84,17 +87,21 @@ public class CourseManager extends JFrame implements Writable {
         jsonReader = new JsonReader(JSON_STORE);
     }
 
+    // EFFECTS: displays the main menu on the frame
     private void showMainMenu() {
         mainPanel.setVisible(true);
         detailPanel.setVisible(false);
         refreshCourseList();
     }
 
+    // EFFECTS: displays visual representation of courses currently added
     private void showCourseDetails() {
         mainPanel.setVisible(false);
         detailPanel.setVisible(true);
     }
 
+    // MODIFIES: courses
+    // EFFECTS: adds a new course to courses given the course name
     private void addCourse() {
         String courseName = JOptionPane.showInputDialog(this, "Enter Course Name:");
         if (courseName != null && !courseName.trim().isEmpty()) {
@@ -103,6 +110,7 @@ public class CourseManager extends JFrame implements Writable {
         }
     }
 
+    // EFFECTS: refreshes the course list
     private void refreshCourseList() {
         coursePanel.removeAll();
         for (Course course : courses) {
@@ -110,16 +118,12 @@ public class CourseManager extends JFrame implements Writable {
             courseButton.addActionListener(e -> openCourse(course));
             courseButton.setMaximumSize(new Dimension(800, 50));
             coursePanel.add(courseButton);
-            System.out.println("/////////////////////");
-            System.out.println(courses);
-            System.out.println("assignments:"+course.getAssignments());
-            System.out.println("tasks:"+course.getTasks());
-            System.out.println("/////////////////////");
         }
         coursePanel.revalidate();
         coursePanel.repaint();
     }    
 
+    // EFFECTS: opens a course with its assignments and tasks and a calendar
     private void openCourse(Course course) {
         this.selectedCourse = course;
 
@@ -145,6 +149,7 @@ public class CourseManager extends JFrame implements Writable {
         refreshTasksAssignments();
     }
 
+    // EFFECTS: refreshes the tasks and assignments in a course
     private void refreshTasksAssignments() {
         // Clear the tasks/assignments panel first
         tasksAssignmentsPanel.removeAll();
@@ -176,10 +181,12 @@ public class CourseManager extends JFrame implements Writable {
         tasksAssignmentsPanel.repaint();
     }
 
+    // EFFECTS: sets up a calendar for each course
     private void setupCalendar() {
         calendarPanel = new Calendar();
     }
 
+    // EFFECTS: saves courses to menu.json
     private void saveCourses() {
         try {
             jsonWriter.open();
@@ -191,6 +198,7 @@ public class CourseManager extends JFrame implements Writable {
         }
     }
     
+    // EFFECTS: loads courses from menu.json
     private void loadCourses() {
         try {
             CourseManager loaded = new CourseManager(false);
