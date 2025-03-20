@@ -3,6 +3,7 @@ package persistence;
 import model.Assignment;
 import model.Course;
 import model.Task;
+import ui.CourseManager;
 import ui.Menu;
 
 import java.io.FileNotFoundException;
@@ -33,6 +34,14 @@ public class JsonReader {
         return parseMenu(jsonObject);
     }
 
+    // EFFECTS: reads CourseManager from file and returns it;
+    // throws IOException if an error occurs reading data from file
+    public CourseManager readCourseManager() throws IOException {
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseCourseManager(jsonObject);
+    }
+
     // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
@@ -51,6 +60,13 @@ public class JsonReader {
         return mn;
     }
 
+    // EFFECTS: parses CourseManager from JSON object and returns it
+    private CourseManager parseCourseManager(JSONObject jsonObject) throws FileNotFoundException {
+        CourseManager cm = new CourseManager(false);
+        addCoursesCourseManager(cm, jsonObject);
+        return cm;
+    }
+
     // MODIFIES: mn
     // EFFECTS: parses courses from JSON object and adds them to menu
     private void addCourses(Menu mn, JSONObject jsonObject) {
@@ -58,6 +74,16 @@ public class JsonReader {
         for (Object json : jsonArray) {
             JSONObject nextCourse = (JSONObject) json;
             addCourse(mn, nextCourse);
+        }
+    }
+
+    // MODIFIES: cm
+    // EFFECTS: parses courses from JSON object and adds them to CourseManager
+    private void addCoursesCourseManager(CourseManager cm, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("courses");
+        for (Object json : jsonArray) {
+            JSONObject nextCourse = (JSONObject) json;
+            addCourse(cm, nextCourse);
         }
     }
 
@@ -71,6 +97,18 @@ public class JsonReader {
         addTasksToCourse(course, jsonObject.getJSONArray("tasks"));
     
         mn.addCourse(course);
+    }
+
+    // MODIFIES: cm
+    // EFFECTS: parses course from JSON object and adds it to CourseManager
+    private void addCourse(CourseManager cm, JSONObject jsonObject) {
+        String name = jsonObject.getString("name");
+        Course course = new Course(name);
+    
+        addAssignmentsToCourse(course, jsonObject.getJSONArray("assignments"));
+        addTasksToCourse(course, jsonObject.getJSONArray("tasks"));
+    
+        cm.addCourse(course);
     }
     
     // MODIFIES: course

@@ -1,5 +1,6 @@
 package persistence;
 
+import ui.CourseManager;
 import ui.Menu;
 import org.json.JSONObject;
 
@@ -29,6 +30,13 @@ public class JsonWriter {
     // EFFECTS: writes JSON representation of menu to file
     public void write(Menu mn) {
         JSONObject json = mn.toJson();
+        saveToFile(json.toString(TAB));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: writes JSON representation of CourseManager to file
+    public void write(CourseManager cm) {
+        JSONObject json = cm.toJson();
         saveToFile(json.toString(TAB));
     }
 

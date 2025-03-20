@@ -1,110 +1,231 @@
 package ui;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.awt.event.*;
-import java.time.*;
-import java.util.*;
-
 import model.Assignment;
 import model.Course;
+import model.Task;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import persistence.Writable;
 
-public class CourseManager extends JFrame {
+import javax.swing.*;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.awt.*;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.*;
+
+public class CourseManager extends JFrame implements Writable {
+    private JPanel mainPanel;
     private JPanel coursePanel;
     private JPanel detailPanel;
-    private JTable calendarTable;
-    private DefaultTableModel calendarModel;
-    private JLabel monthLabel;
-    private YearMonth currentYearMonth;
+    private Calendar calendarPanel;
+    private JLabel courseLabel;
+    private JPanel tasksAssignmentsPanel;
+    private JScrollPane tasksAssignmentsScrollPane;
+    private JScrollPane courseScrollPane;
     private Course selectedCourse;
 
-    public CourseManager() {
-        setTitle("Course Manager with Calendar");
-        setSize(800, 600);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout());
+    private static final String JSON_STORE = "./data/menu.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
-        // Initialize panels
-        coursePanel = new JPanel(new GridLayout(0, 1));
-        detailPanel = new JPanel(new BorderLayout());
+    private HashSet<Course> courses = new HashSet<>();
 
-        // Calendar setup
-        currentYearMonth = YearMonth.now();
-        calendarModel = new DefaultTableModel(null, new String[]{"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"});
-        calendarTable = new JTable(calendarModel);
-        calendarTable.setCellSelectionEnabled(true);
-        calendarTable.setDefaultEditor(Object.class, null);
+    public CourseManager(boolean generateFrame) throws FileNotFoundException {
+        if (generateFrame) {
+            setTitle("Course Manager");
+            setSize(800, 600);
+            setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        calendarTable.addMouseListener(new MouseAdapter() {
-            public void mouseClicked(MouseEvent e) {
-                int row = calendarTable.getSelectedRow();
-                int col = calendarTable.getSelectedColumn();
-                Object dayValue = calendarTable.getValueAt(row, col);
-                if (dayValue != null && selectedCourse != null) {
-                    LocalDate selectedDate = LocalDate.of(currentYearMonth.getYear(),
-                                             currentYearMonth.getMonth(),
-                                             Integer.parseInt(dayValue.toString()));
-                }
-            }
-        });
+            mainPanel = new JPanel(new BorderLayout());
+            coursePanel = new JPanel();
+            coursePanel.setLayout(new BoxLayout(coursePanel, BoxLayout.Y_AXIS)); // Vertical layout for course buttons
+            detailPanel = new JPanel(new BorderLayout());
+            tasksAssignmentsPanel = new JPanel();
+            tasksAssignmentsPanel.setLayout(new BoxLayout(tasksAssignmentsPanel, BoxLayout.Y_AXIS)); // Vertical layout for tasks and assignments
+            
+            tasksAssignmentsScrollPane = new JScrollPane(tasksAssignmentsPanel);  // Wrap the panel in a JScrollPane
+            tasksAssignmentsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);  // Always show vertical scrollbar
+            tasksAssignmentsScrollPane.setPreferredSize(new Dimension(800, 200));  // Set preferred height for scrollable area
 
-        // Month navigation
-        JPanel topPanel = new JPanel();
-        JButton prevButton = new JButton("<");
-        JButton nextButton = new JButton(">");
-        monthLabel = new JLabel("", JLabel.CENTER);
-        topPanel.add(prevButton);
-        topPanel.add(monthLabel);
-        topPanel.add(nextButton);
+            // Create JScrollPane for coursePanel to make it scrollable
+            courseScrollPane = new JScrollPane(coursePanel);
+            courseScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+            courseScrollPane.setPreferredSize(new Dimension(800, 400));  // Set preferred height for scrollable course list
 
-        prevButton.addActionListener(e -> changeMonth(-1));
-        nextButton.addActionListener(e -> changeMonth(1));
+            setupMainMenu();
+            setupCalendar();
+            add(mainPanel);
+            showMainMenu();
+            setVisible(true);
+        }
+    }
 
-        // Add course button
+    private void setupMainMenu() throws FileNotFoundException {
         JButton addCourseButton = new JButton("Add Course");
-        // addCourseButton.addActionListener(e -> addCourse());
+        addCourseButton.addActionListener(e -> addCourse());
+        mainPanel.add(courseScrollPane, BorderLayout.CENTER);
+        mainPanel.add(addCourseButton, BorderLayout.SOUTH);
 
-        add(coursePanel, BorderLayout.WEST);
-        add(detailPanel, BorderLayout.CENTER);
-        add(topPanel, BorderLayout.NORTH);
-        add(new JScrollPane(calendarTable), BorderLayout.SOUTH);
-        add(addCourseButton, BorderLayout.EAST);
+        JPanel bottomPanel = new JPanel();
+        bottomPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        JButton saveButton = new JButton("Save");
+        JButton loadButton = new JButton("Load");
+        saveButton.addActionListener(e -> saveCourses());
+        loadButton.addActionListener(e -> loadCourses());
+        bottomPanel.add(saveButton);
+        bottomPanel.add(loadButton);
+        mainPanel.add(bottomPanel, BorderLayout.NORTH);
 
-        refreshCalendar();
-        setVisible(true);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
-    private void changeMonth(int change) {
-        currentYearMonth = currentYearMonth.plusMonths(change);
-        refreshCalendar();
+    private void showMainMenu() {
+        mainPanel.setVisible(true);
+        detailPanel.setVisible(false);
+        refreshCourseList();
     }
 
-    private void refreshCalendar() {
-        calendarModel.setRowCount(0);
-        monthLabel.setText(currentYearMonth.getMonth() + " " + currentYearMonth.getYear());
+    private void showCourseDetails() {
+        mainPanel.setVisible(false);
+        detailPanel.setVisible(true);
+    }
 
-        LocalDate firstDay = currentYearMonth.atDay(1);
-        int startDay = firstDay.getDayOfWeek().getValue() % 7;
-        int daysInMonth = currentYearMonth.lengthOfMonth();
-
-        Object[] week = new Object[7];
-        int dayCounter = 1;
-
-        for (int i = 0; i < startDay; i++) {
-            week[i] = null;
+    private void addCourse() {
+        String courseName = JOptionPane.showInputDialog(this, "Enter Course Name:");
+        if (courseName != null && !courseName.trim().isEmpty()) {
+            courses.add(new Course(courseName.trim()));
+            refreshCourseList();
         }
-        for (int i = startDay; i < 7; i++) {
-            week[i] = dayCounter++;
-        }
-        calendarModel.addRow(week);
+    }
 
-        while (dayCounter <= daysInMonth) {
-            week = new Object[7];
-            for (int i = 0; i < 7 && dayCounter <= daysInMonth; i++) {
-                week[i] = dayCounter++;
+    private void refreshCourseList() {
+        coursePanel.removeAll();
+        for (Course course : courses) {
+            JButton courseButton = new JButton(course.getName());
+            courseButton.addActionListener(e -> openCourse(course));
+            courseButton.setMaximumSize(new Dimension(800, 50));
+            coursePanel.add(courseButton);
+            System.out.println("/////////////////////");
+            System.out.println(courses);
+            System.out.println("assignments:"+course.getAssignments());
+            System.out.println("tasks:"+course.getTasks());
+            System.out.println("/////////////////////");
+        }
+        coursePanel.revalidate();
+        coursePanel.repaint();
+    }    
+
+    private void openCourse(Course course) {
+        this.selectedCourse = course;
+
+        // Clear detailPanel content before adding new content
+        detailPanel.removeAll();
+
+        // Create new JLabel for course name and back button
+        courseLabel = new JLabel("Course: " + course.getName(), JLabel.CENTER);
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> showMainMenu());
+
+        // Re-initialize calendarPanel and set selected course
+        calendarPanel.setSelectedCourse(course);
+        calendarPanel.setTasksAssignmentsPanel(tasksAssignmentsPanel);
+
+        // Add back button, calendar panel, and tasks/assignments panel to the detailPanel
+        detailPanel.add(backButton, BorderLayout.NORTH);
+        detailPanel.add(calendarPanel, BorderLayout.CENTER);
+        detailPanel.add(tasksAssignmentsScrollPane, BorderLayout.SOUTH);  // Add scrollable panel
+
+        add(detailPanel);
+        showCourseDetails();
+        refreshTasksAssignments();
+    }
+
+    private void refreshTasksAssignments() {
+        // Clear the tasks/assignments panel first
+        tasksAssignmentsPanel.removeAll();
+
+        // Display tasks
+        if (!selectedCourse.getTasks().isEmpty()) {
+            tasksAssignmentsPanel.add(new JLabel("Tasks:"));
+            for (Task task : selectedCourse.getTasks()) {
+                tasksAssignmentsPanel.add(new JLabel("  Task: " + task.getNote() + " on " + task.getDate()));
             }
-            calendarModel.addRow(week);
+        } else {
+            tasksAssignmentsPanel.add(new JLabel("No tasks added yet."));
         }
+
+        // Display assignments
+        if (!selectedCourse.getAssignments().isEmpty()) {
+            tasksAssignmentsPanel.add(Box.createVerticalStrut(10));
+            tasksAssignmentsPanel.add(new JLabel("Assignments:"));
+            for (Assignment assignment : selectedCourse.getAssignments()) {
+                tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName() + " with description " + assignment.getNote() 
+                                                     + " and priority " + assignment.getPriority() + " and category "
+                                                     + assignment.getCategory() + " due on " + assignment.getDate()));
+            }
+        } else {
+            tasksAssignmentsPanel.add(new JLabel("No assignments added yet."));
+        }
+
+        tasksAssignmentsPanel.revalidate();
+        tasksAssignmentsPanel.repaint();
+    }
+
+    private void setupCalendar() {
+        calendarPanel = new Calendar();
+    }
+
+    private void saveCourses() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(this);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+    
+    private void loadCourses() {
+        try {
+            CourseManager loaded = new CourseManager(false);
+            loaded = jsonReader.readCourseManager();
+            courses = loaded.getCourses();
+            refreshCourseList();
+            JOptionPane.showMessageDialog(this, "Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("courses", coursesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns courses in this menu as a JSON array
+    private JSONArray coursesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Course c : courses) {
+            jsonArray.put(c.toJson());
+        }
+
+        return jsonArray;
+    }
+
+    public void addCourse(Course course) {
+        courses.add(course);
+    }
+
+    public HashSet<Course> getCourses() {
+        return courses;
     }
 }

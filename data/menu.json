@@ -1,5 +1,20 @@
 {"courses": [
     {
+        "assignments": [{
+            "date": "2025-03-19",
+            "note": "Write essay on super-Earths",
+            "grade": 0,
+            "name": "Essay",
+            "priority": "High",
+            "category": "Written papers"
+        }],
+        "name": "SCIE 113",
+        "tasks": [{
+            "date": "2025-03-21",
+            "note": "Finish essay"
+        }]
+    },
+    {
         "assignments": [
             {
                 "date": "fsdf afdsaf",
@@ -10,20 +25,20 @@
                 "category": "fdsf "
             },
             {
-                "date": "2025-03-10",
-                "note": "Solve problems on Newton's Laws",
-                "grade": 0,
-                "name": "Homework 1",
-                "priority": "High",
-                "category": "Homework"
-            },
-            {
                 "date": "2025-03-15",
                 "note": "Write a report on projectile motion",
                 "grade": 0,
                 "name": "Lab Report 2",
                 "priority": "Medium",
                 "category": "Lab Report"
+            },
+            {
+                "date": "2025-03-10",
+                "note": "Solve problems on Newton's Laws",
+                "grade": 0,
+                "name": "Homework 1",
+                "priority": "High",
+                "category": "Homework"
             }
         ],
         "name": "Physics 101",

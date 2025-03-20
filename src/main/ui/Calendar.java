@@ -1,24 +1,25 @@
 package ui;
 
+import model.Assignment;
+import model.Course;
+import model.Task;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.*;
 import java.time.*;
-import java.util.*;
 
-public class Calendar extends JFrame {
+public class Calendar extends JPanel {
     private JTable calendarTable;
     private DefaultTableModel calendarModel;
     private JLabel monthLabel;
     private YearMonth currentYearMonth;
+    private Course selectedCourse;
+    private JPanel tasksAssignmentsPanel;
 
     public Calendar() {
-        setTitle("Simple Calendar with Tasks");
-        setSize(600, 400);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
-
         currentYearMonth = YearMonth.now();
 
         // Top panel for month navigation
@@ -33,23 +34,28 @@ public class Calendar extends JFrame {
         prevButton.addActionListener(e -> changeMonth(-1));
         nextButton.addActionListener(e -> changeMonth(1));
 
-        // Calendar Table
         String[] columns = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
         calendarModel = new DefaultTableModel(null, columns);
         calendarTable = new JTable(calendarModel);
         calendarTable.setCellSelectionEnabled(true);
         calendarTable.setDefaultEditor(Object.class, null); // Make cells non-editable
 
+        // Add MouseListener to the calendar table to detect clicks
         calendarTable.addMouseListener(new MouseAdapter() {
+            @Override
             public void mouseClicked(MouseEvent e) {
-                int row = calendarTable.getSelectedRow();
-                int col = calendarTable.getSelectedColumn();
+                int row = calendarTable.rowAtPoint(e.getPoint());
+                int col = calendarTable.columnAtPoint(e.getPoint());
+
+                // Ensure the clicked cell has a valid date (i.e., not null)
                 Object dayValue = calendarTable.getValueAt(row, col);
-                if (dayValue != null) {
+                if (dayValue != null && selectedCourse != null) {
+                    int day = Integer.parseInt(dayValue.toString());
                     LocalDate selectedDate = LocalDate.of(
-                              currentYearMonth.getYear(),
-                              currentYearMonth.getMonth(),
-                              Integer.parseInt(dayValue.toString()));
+                            currentYearMonth.getYear(),
+                            currentYearMonth.getMonth(),
+                            day);
+                    showAddOptions(selectedDate, row, col);
                 }
             }
         });
@@ -58,27 +64,117 @@ public class Calendar extends JFrame {
         add(new JScrollPane(calendarTable), BorderLayout.CENTER);
 
         refreshCalendar();
-        setVisible(true);
     }
 
-    // Refresh calendar view
+    public void setSelectedCourse(Course course) {
+        this.selectedCourse = course;
+    }
+
+    public void setTasksAssignmentsPanel(JPanel panel) {
+        this.tasksAssignmentsPanel = panel;
+    }
+
+    private void showAddOptions(LocalDate date, int row, int col) {
+        JPanel panel = new JPanel();
+        JButton addAssignmentButton = new JButton("Add Assignment");
+        JButton addTaskButton = new JButton("Add Task");
+
+        addAssignmentButton.addActionListener(e -> addAssignment(date, row, col));
+        addTaskButton.addActionListener(e -> addTask(date, row, col));
+
+        panel.add(addAssignmentButton);
+        panel.add(addTaskButton);
+
+        // Display dialog with options for adding task/assignment
+        JOptionPane.showMessageDialog(this, panel, "Select Task/Assignment", JOptionPane.PLAIN_MESSAGE);
+    }
+
+    private void addAssignment(LocalDate date, int row, int col) {
+        JTextField nameField = new JTextField(20);
+        JTextField descriptionField = new JTextField(20);
+        JTextField priorityField = new JTextField(20);
+        JTextField categoryField = new JTextField(20);
+
+        JPanel assignmentPanel = new JPanel();
+        assignmentPanel.setLayout(new GridLayout(5, 2));
+        assignmentPanel.add(new JLabel("Assignment Name:"));
+        assignmentPanel.add(nameField);
+        assignmentPanel.add(new JLabel("Description:"));
+        assignmentPanel.add(descriptionField);
+        assignmentPanel.add(new JLabel("Priority:"));
+        assignmentPanel.add(priorityField);
+        assignmentPanel.add(new JLabel("Category:"));
+        assignmentPanel.add(categoryField);
+
+        int result = JOptionPane.showConfirmDialog(this, assignmentPanel, "Add Assignment", JOptionPane.OK_CANCEL_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
+            String name = nameField.getText();
+            String description = descriptionField.getText();
+            String priority = priorityField.getText();
+            String category = categoryField.getText();
+
+            Assignment assignment = new Assignment(name, description, date.toString(), priority, category);
+            selectedCourse.addAssignment(assignment);
+            refreshTasksAssignments();
+            highlightSelectedDate(row, col);
+        }
+    }
+
+    private void addTask(LocalDate date, int row, int col) {
+        JTextField noteField = new JTextField(20);
+
+        JPanel taskPanel = new JPanel();
+        taskPanel.setLayout(new GridLayout(2, 2));
+        taskPanel.add(new JLabel("Task Note:"));
+        taskPanel.add(noteField);
+
+        int result = JOptionPane.showConfirmDialog(this, taskPanel, "Add Task", JOptionPane.OK_CANCEL_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
+            String note = noteField.getText();
+            Task task = new Task(date.toString(), note);
+            selectedCourse.addTask(task);
+            refreshTasksAssignments();
+            highlightSelectedDate(row, col);
+        }
+    }
+
+    private void refreshTasksAssignments() {
+        tasksAssignmentsPanel.removeAll();
+        for (Task task : selectedCourse.getTasks()) {
+            tasksAssignmentsPanel.add(new JLabel("Task: " + task.getNote() + " on " + task.getDate()));
+        }
+        for (Assignment assignment : selectedCourse.getAssignments()) {
+            tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName() + " with description " + assignment.getNote() 
+                                                 + " and priority " + assignment.getPriority() + " and category "
+                                                 + assignment.getCategory() + " due on " + assignment.getDate()));
+        }
+        tasksAssignmentsPanel.revalidate();
+        tasksAssignmentsPanel.repaint();
+    }
+
+    private void highlightSelectedDate(int row, int col) {
+        // Highlight the selected date on the calendar
+        calendarTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        calendarTable.setCellSelectionEnabled(true);
+        calendarTable.changeSelection(row, col, false, false); // Highlight selected date
+        calendarTable.repaint(); // Refresh the table view
+    }
+
     private void refreshCalendar() {
-        calendarModel.setRowCount(0); // Clear previous data
+        calendarModel.setRowCount(0);
         monthLabel.setText(currentYearMonth.getMonth() + " " + currentYearMonth.getYear());
 
         LocalDate firstDay = currentYearMonth.atDay(1);
-        int startDay = firstDay.getDayOfWeek().getValue() % 7; // Adjust to make Sunday=0
+        int startDay = firstDay.getDayOfWeek().getValue() % 7;
         int daysInMonth = currentYearMonth.lengthOfMonth();
 
         Object[] week = new Object[7];
         int dayCounter = 1;
 
-        // Fill initial empty cells
         for (int i = 0; i < startDay; i++) {
             week[i] = null;
         }
 
-        // Fill calendar with days
         for (int i = startDay; i < 7; i++) {
             week[i] = dayCounter++;
         }
@@ -95,9 +191,26 @@ public class Calendar extends JFrame {
         }
     }
 
-    // Change the displayed month
     private void changeMonth(int change) {
         currentYearMonth = currentYearMonth.plusMonths(change);
         refreshCalendar();
+    }
+
+    // Add missing getter methods
+
+    public int getSelectedRow() {
+        return calendarTable.getSelectedRow();
+    }
+
+    public int getSelectedColumn() {
+        return calendarTable.getSelectedColumn();
+    }
+
+    public YearMonth getCurrentYearMonth() {
+        return currentYearMonth;
+    }
+
+    public Object getValueAt(int row, int column) {
+        return calendarTable.getValueAt(row, column);
     }
 }

@@ -5,9 +5,8 @@ import java.io.FileNotFoundException;
 public class Main {
     public static void main(String[] args) {
 
-        new CourseManager();
-
         try {
+            new CourseManager(true);
             Menu mn = new Menu();
             mn.startCoursePrompt();
         } catch (FileNotFoundException e) {
