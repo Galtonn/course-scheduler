@@ -4,7 +4,7 @@
 
 What will the application do?
 
-The application allows users to add courses, and in each specific course, add tasks and materials on set dates.
+The application allows users to add courses, and in each specific course, add tasks and assignments on set dates.
 This will help users organize their work.
 
 Who will use it?
