@@ -21,6 +21,7 @@ public class Calendar extends JPanel {
 
     // EFFECTS: constructs a calendar by displaying the current month, option to navigate between months
     //          and the option to add assignments and tasks on specific dates
+    @SuppressWarnings("methodlength")
     public Calendar() {
         setLayout(new BorderLayout());
         currentYearMonth = YearMonth.now();
@@ -63,6 +64,14 @@ public class Calendar extends JPanel {
             }
         });
 
+        // Button for deleting tasks and assignments
+        JButton deleteButton = new JButton("Delete Task/Assignment");
+        deleteButton.addActionListener(e -> deleteTaskOrAssignment());
+
+        JPanel bottomPanel = new JPanel();
+        bottomPanel.add(deleteButton);
+        add(bottomPanel, BorderLayout.SOUTH);
+
         add(topPanel, BorderLayout.NORTH);
         add(new JScrollPane(calendarTable), BorderLayout.CENTER);
 
@@ -100,6 +109,7 @@ public class Calendar extends JPanel {
     // MODIFIES: selectedCourse
     // EFFECTS: prompts the user for a name, description, priority, and category and adds a new assignment of those
     //          properties to selectedCourse's assignments
+    @SuppressWarnings("methodlength")
     private void addAssignment(LocalDate date, int row, int col) {
         JTextField nameField = new JTextField(20);
         JTextField descriptionField = new JTextField(20);
@@ -117,7 +127,10 @@ public class Calendar extends JPanel {
         assignmentPanel.add(new JLabel("Category:"));
         assignmentPanel.add(categoryField);
 
-        int result = JOptionPane.showConfirmDialog(this, assignmentPanel, "Add Assignment", JOptionPane.OK_CANCEL_OPTION);
+        int result = JOptionPane.showConfirmDialog(this,
+                                                   assignmentPanel,
+                                             "Add Assignment",
+                                                   JOptionPane.OK_CANCEL_OPTION);
         if (result == JOptionPane.OK_OPTION) {
             String name = nameField.getText();
             String description = descriptionField.getText();
@@ -152,19 +165,43 @@ public class Calendar extends JPanel {
     }
 
     // EFFECTS: refreshes the tasks and assignments in the selectedCourse
+    @SuppressWarnings("methodlength")
     private void refreshTasksAssignments() {
+        // Clear the tasks/assignments panel first
         tasksAssignmentsPanel.removeAll();
-        for (Task task : selectedCourse.getTasks()) {
-            tasksAssignmentsPanel.add(new JLabel("Task: " + task.getNote() + " on " + task.getDate()));
+
+        // Display tasks
+        if (!selectedCourse.getTasks().isEmpty()) {
+            tasksAssignmentsPanel.add(Box.createVerticalStrut(10));
+            tasksAssignmentsPanel.add(new JLabel("Tasks:"));
+            int taskNumber = 1;
+            for (Task task : selectedCourse.getTasks()) {
+                tasksAssignmentsPanel.add(new JLabel("  Task " + taskNumber + ": " 
+                                                    + task.getNote() + " on " + task.getDate()));
+                taskNumber++;
+            }
+        } else {
+            tasksAssignmentsPanel.add(new JLabel("No tasks added yet."));
         }
-        for (Assignment assignment : selectedCourse.getAssignments()) {
-            tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName() + " with description " + assignment.getNote() 
-                                                 + " and priority " + assignment.getPriority() + " and category "
-                                                 + assignment.getCategory() + " due on " + assignment.getDate()));
+
+        // Display assignments
+        if (!selectedCourse.getAssignments().isEmpty()) {
+            tasksAssignmentsPanel.add(Box.createVerticalStrut(10));
+            tasksAssignmentsPanel.add(new JLabel("Assignments:"));
+            for (Assignment assignment : selectedCourse.getAssignments()) {
+                tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName()
+                                                 + " with description " + assignment.getNote()
+                                                 + " and priority " + assignment.getPriority()
+                                                 + " and category " + assignment.getCategory()
+                                                 + " due on " + assignment.getDate()));
+            }
+        } else {
+            tasksAssignmentsPanel.add(new JLabel("No assignments added yet."));
         }
+
         tasksAssignmentsPanel.revalidate();
         tasksAssignmentsPanel.repaint();
-    }
+    } 
 
     // EFFECTS: highlights the date that the cursor selects
     private void highlightSelectedDate(int row, int col) {
@@ -212,6 +249,49 @@ public class Calendar extends JPanel {
         currentYearMonth = currentYearMonth.plusMonths(change);
         refreshCalendar();
     }
+
+    // MODIFIES: selectedCourse
+    // EFFECTS: deletes a task or assignment given task number or assignment name respectively
+    @SuppressWarnings("methodlength")
+    private void deleteTaskOrAssignment() {
+        if (selectedCourse == null) {
+            JOptionPane.showMessageDialog(this, "No course selected!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+    
+        String[] options = {"Delete Assignment", "Delete Task"};
+        int choice = JOptionPane.showOptionDialog(this, 
+                                          "What do you want to delete?", "Delete Option", 
+                                                  JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, 
+                                             null, options, options[0]);
+    
+        if (choice == 0) {  // Delete Assignment
+            String assignmentName = JOptionPane.showInputDialog(this, "Enter assignment name to delete:");
+            if (assignmentName != null && !assignmentName.trim().isEmpty()) {
+
+                if (selectedCourse.getAssignments().removeIf(a -> a.getName().equalsIgnoreCase(assignmentName))) {
+                    JOptionPane.showMessageDialog(this, "Assignment deleted.");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Assignment not found!", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } else if (choice == 1) {  // Delete Task
+            String taskIndexStr = JOptionPane.showInputDialog(this, "Enter task number to delete:");
+            try {
+                int taskIndex = Integer.parseInt(taskIndexStr) - 1;  // Convert to zero-based index
+                if (taskIndex >= 0 && taskIndex < selectedCourse.getTasks().size()) {
+                    selectedCourse.getTasks().remove(taskIndex);
+                    JOptionPane.showMessageDialog(this, "Task deleted.");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Invalid task number!", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Enter a valid number!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    
+        refreshTasksAssignments();
+    }    
 
     public int getSelectedRow() {
         return calendarTable.getSelectedRow();

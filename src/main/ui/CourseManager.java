@@ -44,19 +44,25 @@ public class CourseManager extends JFrame implements Writable {
 
             mainPanel = new JPanel(new BorderLayout());
             coursePanel = new JPanel();
-            coursePanel.setLayout(new BoxLayout(coursePanel, BoxLayout.Y_AXIS)); // Vertical layout for course buttons
+            // Vertical layout for course buttons
+            coursePanel.setLayout(new BoxLayout(coursePanel, BoxLayout.Y_AXIS));
             detailPanel = new JPanel(new BorderLayout());
             tasksAssignmentsPanel = new JPanel();
-            tasksAssignmentsPanel.setLayout(new BoxLayout(tasksAssignmentsPanel, BoxLayout.Y_AXIS)); // Vertical layout for tasks and assignments
+            // Vertical layout for tasks and assignments
+            tasksAssignmentsPanel.setLayout(new BoxLayout(tasksAssignmentsPanel, BoxLayout.Y_AXIS));
             
-            tasksAssignmentsScrollPane = new JScrollPane(tasksAssignmentsPanel);  // Wrap the panel in a JScrollPane
-            tasksAssignmentsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);  // Always show vertical scrollbar
-            tasksAssignmentsScrollPane.setPreferredSize(new Dimension(800, 200));  // Set preferred height for scrollable area
+            // Wrap the panel in a JScrollPane
+            tasksAssignmentsScrollPane = new JScrollPane(tasksAssignmentsPanel);
+            // Always show vertical scrollbar
+            tasksAssignmentsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+            // Set preferred height for scrollable area
+            tasksAssignmentsScrollPane.setPreferredSize(new Dimension(800, 200));
 
             // Create JScrollPane for coursePanel to make it scrollable
             courseScrollPane = new JScrollPane(coursePanel);
             courseScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-            courseScrollPane.setPreferredSize(new Dimension(800, 400));  // Set preferred height for scrollable course list
+            // Set preferred height for scrollable course list
+            courseScrollPane.setPreferredSize(new Dimension(800, 400));
 
             setupMainMenu();
             setupCalendar();
@@ -110,6 +116,12 @@ public class CourseManager extends JFrame implements Writable {
         }
     }
 
+    // MODIFIES: courses
+    // EFFECTS: adds a new course to courses given the course
+    public void addCourse(Course course) {
+        courses.add(course);
+    }
+
     // EFFECTS: refreshes the course list
     private void refreshCourseList() {
         coursePanel.removeAll();
@@ -150,15 +162,20 @@ public class CourseManager extends JFrame implements Writable {
     }
 
     // EFFECTS: refreshes the tasks and assignments in a course
+    @SuppressWarnings("methodlength")
     private void refreshTasksAssignments() {
         // Clear the tasks/assignments panel first
         tasksAssignmentsPanel.removeAll();
 
         // Display tasks
         if (!selectedCourse.getTasks().isEmpty()) {
+            tasksAssignmentsPanel.add(Box.createVerticalStrut(10));
             tasksAssignmentsPanel.add(new JLabel("Tasks:"));
+            int taskNumber = 1;
             for (Task task : selectedCourse.getTasks()) {
-                tasksAssignmentsPanel.add(new JLabel("  Task: " + task.getNote() + " on " + task.getDate()));
+                tasksAssignmentsPanel.add(new JLabel("  Task " + taskNumber + ": " 
+                                                    + task.getNote() + " on " + task.getDate()));
+                taskNumber++;
             }
         } else {
             tasksAssignmentsPanel.add(new JLabel("No tasks added yet."));
@@ -169,9 +186,11 @@ public class CourseManager extends JFrame implements Writable {
             tasksAssignmentsPanel.add(Box.createVerticalStrut(10));
             tasksAssignmentsPanel.add(new JLabel("Assignments:"));
             for (Assignment assignment : selectedCourse.getAssignments()) {
-                tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName() + " with description " + assignment.getNote() 
-                                                     + " and priority " + assignment.getPriority() + " and category "
-                                                     + assignment.getCategory() + " due on " + assignment.getDate()));
+                tasksAssignmentsPanel.add(new JLabel("  Assignment: " + assignment.getName()
+                                                 + " with description " + assignment.getNote()
+                                                 + " and priority " + assignment.getPriority()
+                                                 + " and category " + assignment.getCategory()
+                                                 + " due on " + assignment.getDate()));
             }
         } else {
             tasksAssignmentsPanel.add(new JLabel("No assignments added yet."));
@@ -211,13 +230,6 @@ public class CourseManager extends JFrame implements Writable {
         }
     }
 
-    @Override
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("courses", coursesToJson());
-        return json;
-    }
-
     // EFFECTS: returns courses in this menu as a JSON array
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();
@@ -229,8 +241,11 @@ public class CourseManager extends JFrame implements Writable {
         return jsonArray;
     }
 
-    public void addCourse(Course course) {
-        courses.add(course);
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("courses", coursesToJson());
+        return json;
     }
 
     public HashSet<Course> getCourses() {
