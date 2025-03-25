@@ -26,12 +26,14 @@ public class Course implements Writable {
     // EFFECTS: adds a task to tasks given a date and a note
     public void addTask(String date, String note) {
         this.tasks.add(new Task(date, note));
+        EventLog.getInstance().logEvent(new Event("Added a task with the note: " + note));
     }
 
     // MODIFIES: this
     // EFFECTS: adds a task to tasks
     public void addTask(Task task) {
         this.tasks.add(task);
+        EventLog.getInstance().logEvent(new Event("Added a task with the note: " + task.getNote()));
     }
 
     // MODIFIES: this
@@ -39,12 +41,14 @@ public class Course implements Writable {
     //          If assignment added is a duplicate, the new one replaces the old one
     public void addAssignment(String name, String description, String dueDate, String priority, String category) {
         this.assignments.add(new Assignment(name, description, dueDate, priority, category));
+        EventLog.getInstance().logEvent(new Event("Added an assignment with the name: " + name));
     }
 
     // MODIFIES: this
     // EFFECTS: adds an assignment to assignments
     public void addAssignment(Assignment assignment) {
         this.assignments.add(assignment);
+        EventLog.getInstance().logEvent(new Event("Added an assignment with the name: " + assignment.getName()));
     }
 
     // REQUIRES: i >= 0
@@ -52,6 +56,7 @@ public class Course implements Writable {
     // EFFECTS: removes a task from tasks at index i, or does nothing
     public void removeTask(int i) {
         if (hasTask(i)) {
+            EventLog.getInstance().logEvent(new Event("Removed a task with the note: " + this.tasks.get(i).getNote()));
             this.tasks.remove(i);
         }
     }
@@ -59,7 +64,10 @@ public class Course implements Writable {
     // MODIFIES: this
     // EFFECTS: removes an assignment from assignments given a name, or does nothing
     public void removeAssignment(String name) {
-        this.assignments.removeIf(Assignment -> Assignment.getName().equals(name));
+        boolean removed = this.assignments.removeIf(Assignment -> Assignment.getName().equals(name));
+        if (removed) {
+            EventLog.getInstance().logEvent(new Event("Removed an assignment with the name: " + name));
+        }
     }
 
     // EFFECT: returns true if an assignment of the given name is in assignments, otherwise false

@@ -1,20 +1,5 @@
 {"courses": [
     {
-        "assignments": [{
-            "date": "2025-03-08",
-            "note": "Limits and Continuity",
-            "grade": 0,
-            "name": "Quiz 1",
-            "priority": "High",
-            "category": "Quiz"
-        }],
-        "name": "Calculus I",
-        "tasks": [{
-            "date": "2025-03-01",
-            "note": "Practice differentiation problems"
-        }]
-    },
-    {
         "assignments": [
             {
                 "date": "2025-03-15",
@@ -44,5 +29,20 @@
                 "note": "Start working on Homework 1"
             }
         ]
+    },
+    {
+        "assignments": [{
+            "date": "2025-03-08",
+            "note": "Limits and Continuity",
+            "grade": 0,
+            "name": "Quiz 1",
+            "priority": "High",
+            "category": "Quiz"
+        }],
+        "name": "Calculus I",
+        "tasks": [{
+            "date": "2025-03-01",
+            "note": "Practice differentiation problems"
+        }]
     }
 ]}

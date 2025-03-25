@@ -2,7 +2,9 @@ package ui;
 
 import model.Assignment;
 import model.Course;
+import model.EventLog;
 import model.Task;
+import model.Event;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import persistence.Writable;
@@ -16,6 +18,8 @@ import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 // Represents the main frame that manages everything to do courses
 public class CourseManager extends JFrame implements Writable {
@@ -63,6 +67,16 @@ public class CourseManager extends JFrame implements Writable {
             courseScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
             // Set preferred height for scrollable course list
             courseScrollPane.setPreferredSize(new Dimension(800, 400));
+
+            // Add window closing listener
+            addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    for (Event ev : EventLog.getInstance()) {
+                        System.out.println(ev);
+                    }
+                }
+            });
 
             setupMainMenu();
             setupCalendar();

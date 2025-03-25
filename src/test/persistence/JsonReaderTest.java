@@ -52,13 +52,13 @@ class JsonReaderTest extends JsonTest {
             assignments1.add(new Assignment("Homework 1", "Solve problems on Newton's Laws", "2025-03-10", "High", "Homework"));
             assignments1.add(new Assignment("Lab Report 2", "Write a report on projectile motion", "2025-03-15", "Medium", "Lab Report"));
             System.out.println(tasks1);
-            checkCourse("Physics 101", tasks1, assignments1, courses.get(0));
+            checkCourse("Physics 101", tasks1, assignments1, courses.get(1));
             
             ArrayList<Task> tasks2 = new ArrayList<>();
             tasks2.add(new Task("2025-03-01", "Practice differentiation problems"));
             HashSet<Assignment> assignments2 = new HashSet<>();
             assignments2.add(new Assignment("Quiz 1", "Limits and Continuity", "2025-03-08", "High", "Quiz"));
-            checkCourse("Calculus I", tasks2, assignments2, courses.get(1));
+            checkCourse("Calculus I", tasks2, assignments2, courses.get(0));
             
         } catch (IOException e) {
             fail("Couldn't read from file");
