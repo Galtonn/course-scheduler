@@ -63,11 +63,12 @@ public class Course implements Writable {
 
     // MODIFIES: this
     // EFFECTS: removes an assignment from assignments given a name, or does nothing
-    public void removeAssignment(String name) {
+    public boolean removeAssignment(String name) {
         boolean removed = this.assignments.removeIf(Assignment -> Assignment.getName().equals(name));
         if (removed) {
             EventLog.getInstance().logEvent(new Event("Removed an assignment with the name: " + name));
         }
+        return removed;
     }
 
     // EFFECT: returns true if an assignment of the given name is in assignments, otherwise false

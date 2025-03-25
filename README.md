@@ -38,3 +38,24 @@ one site. This will reduce confusion of both students and lecturers when finding
 - Within a course, click on a specific date to add a task or an assignment with the nessesary parameters.
 - Click on delete task/assignment to delete a task/assignment with the nessesary parameters.
 - Added tasks/assignments can be viewed under the calendar (calendar and list of tasks/assignments are the visual components).
+
+## Phase 4: Task 2
+
+Tue Mar 25 15:54:17 PDT 2025
+Added a task with the note: test0
+Tue Mar 25 15:54:34 PDT 2025
+Added an assignment with the name: test1
+Tue Mar 25 15:54:53 PDT 2025
+Added a task with the note: test2
+Tue Mar 25 15:54:58 PDT 2025
+Added an assignment with the name: test3
+Tue Mar 25 15:55:04 PDT 2025
+Removed a task with the note: test4
+Tue Mar 25 15:55:10 PDT 2025
+Removed an assignment with the name: test5
+Tue Mar 25 15:55:37 PDT 2025
+Added a task with the note: test6
+Tue Mar 25 15:55:41 PDT 2025
+Added a task with the note: test7
+Tue Mar 25 15:55:46 PDT 2025
+Added an assignment with the name: test8

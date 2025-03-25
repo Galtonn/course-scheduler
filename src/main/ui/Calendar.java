@@ -269,7 +269,7 @@ public class Calendar extends JPanel {
             String assignmentName = JOptionPane.showInputDialog(this, "Enter assignment name to delete:");
             if (assignmentName != null && !assignmentName.trim().isEmpty()) {
 
-                if (selectedCourse.getAssignments().removeIf(a -> a.getName().equalsIgnoreCase(assignmentName))) {
+                if (selectedCourse.removeAssignment(assignmentName)) {
                     JOptionPane.showMessageDialog(this, "Assignment deleted.");
                 } else {
                     JOptionPane.showMessageDialog(this, "Assignment not found!", "Error", JOptionPane.ERROR_MESSAGE);
@@ -280,7 +280,7 @@ public class Calendar extends JPanel {
             try {
                 int taskIndex = Integer.parseInt(taskIndexStr) - 1;  // Convert to zero-based index
                 if (taskIndex >= 0 && taskIndex < selectedCourse.getTasks().size()) {
-                    selectedCourse.getTasks().remove(taskIndex);
+                    selectedCourse.removeTask(taskIndex);
                     JOptionPane.showMessageDialog(this, "Task deleted.");
                 } else {
                     JOptionPane.showMessageDialog(this, "Invalid task number!", "Error", JOptionPane.ERROR_MESSAGE);
