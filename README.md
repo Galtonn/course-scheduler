@@ -29,3 +29,12 @@ one site. This will reduce confusion of both students and lecturers when finding
 - As a user, I want to be able to view all of my tasks and assignments
 - As a user, I want to be able to save all of my currently added courses
 - As a user, I want to be able to load all of my saved courses
+
+## Instructions for End User
+
+- The save and load buttons will save the current courses to menu.json or load from menu.json respectively.
+- In the main menu, click add courses to add a course with a course name.
+- You can navigate through the months by clicking the arrow buttons on top of the calendar in a course.
+- Within a course, click on a specific date to add a task or an assignment with the nessesary parameters.
+- Click on delete task/assignment to delete a task/assignment with the nessesary parameters.
+- Added tasks/assignments can be viewed under the calendar (calendar and list of tasks/assignments are the visual components).
