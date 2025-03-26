@@ -75,6 +75,7 @@ public class CourseManager extends JFrame implements Writable {
                     for (Event ev : EventLog.getInstance()) {
                         System.out.println(ev);
                     }
+                    EventLog.getInstance().clear();
                 }
             });
 
