@@ -59,3 +59,8 @@ Tue Mar 25 15:55:41 PDT 2025
 Added a task with the note: test7
 Tue Mar 25 15:55:46 PDT 2025
 Added an assignment with the name: test8
+
+# Phase 4: Task 3
+
+If I had more time to work on the project, I would improve the quality of life for the users by making the GUI more attactive / more pleasing to look at and navigate through. I would do this by looking up resources for visual components supported by Java and refactor the code to implement the resources that I find applicable. I would potentially use images to display certain actions and have transitions for seamless navigation between panels.
+
