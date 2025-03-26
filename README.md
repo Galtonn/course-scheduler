@@ -41,24 +41,24 @@ one site. This will reduce confusion of both students and lecturers when finding
 
 ## Phase 4: Task 2
 
-Tue Mar 25 15:54:17 PDT 2025
-Added a task with the note: test0
-Tue Mar 25 15:54:34 PDT 2025
-Added an assignment with the name: test1
-Tue Mar 25 15:54:53 PDT 2025
-Added a task with the note: test2
-Tue Mar 25 15:54:58 PDT 2025
-Added an assignment with the name: test3
-Tue Mar 25 15:55:04 PDT 2025
-Removed a task with the note: test4
-Tue Mar 25 15:55:10 PDT 2025
-Removed an assignment with the name: test5
-Tue Mar 25 15:55:37 PDT 2025
-Added a task with the note: test6
-Tue Mar 25 15:55:41 PDT 2025
-Added a task with the note: test7
-Tue Mar 25 15:55:46 PDT 2025
-Added an assignment with the name: test8
+Tue Mar 25 15:54:17 PDT 2025 <br>
+Added a task with the note: test0 <br>
+Tue Mar 25 15:54:34 PDT 2025 <br>
+Added an assignment with the name: test1 <br>
+Tue Mar 25 15:54:53 PDT 2025 <br>
+Added a task with the note: test2 <br>
+Tue Mar 25 15:54:58 PDT 2025 <br>
+Added an assignment with the name: test3 <br>
+Tue Mar 25 15:55:04 PDT 2025 <br>
+Removed a task with the note: test4 <br>
+Tue Mar 25 15:55:10 PDT 2025 <br>
+Removed an assignment with the name: test5 <br>
+Tue Mar 25 15:55:37 PDT 2025 <br>
+Added a task with the note: test6 <br>
+Tue Mar 25 15:55:41 PDT 2025 <br>
+Added a task with the note: test7 <br>
+Tue Mar 25 15:55:46 PDT 2025 <br>
+Added an assignment with the name: test8 <br>
 
 # Phase 4: Task 3
 
