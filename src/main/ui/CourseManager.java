@@ -2,6 +2,7 @@ package ui;
 
 import model.Assignment;
 import model.Course;
+import model.CourseList;
 import model.EventLog;
 import model.Task;
 import model.Event;
@@ -37,7 +38,7 @@ public class CourseManager extends JFrame implements Writable {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
-    private HashSet<Course> courses = new HashSet<>();
+    private CourseList courseList = new CourseList();
 
     // EFFECTS: if generateFrame then constructs an initial frame that contains options for courses
     public CourseManager(boolean generateFrame) throws FileNotFoundException {
@@ -126,7 +127,7 @@ public class CourseManager extends JFrame implements Writable {
     private void addCourse() {
         String courseName = JOptionPane.showInputDialog(this, "Enter Course Name:");
         if (courseName != null && !courseName.trim().isEmpty()) {
-            courses.add(new Course(courseName.trim()));
+            courseList.addCourse(new Course(courseName.trim()));
             refreshCourseList();
         }
     }
@@ -134,13 +135,13 @@ public class CourseManager extends JFrame implements Writable {
     // MODIFIES: courses
     // EFFECTS: adds a new course to courses given the course
     public void addCourse(Course course) {
-        courses.add(course);
+        courseList.addCourse(course);
     }
 
     // EFFECTS: refreshes the course list
     private void refreshCourseList() {
         coursePanel.removeAll();
-        for (Course course : courses) {
+        for (Course course : courseList.getCourses()) {
             JButton courseButton = new JButton(course.getName());
             courseButton.addActionListener(e -> openCourse(course));
             courseButton.setMaximumSize(new Dimension(800, 50));
@@ -237,7 +238,7 @@ public class CourseManager extends JFrame implements Writable {
         try {
             CourseManager loaded = new CourseManager(false);
             loaded = jsonReader.readCourseManager();
-            courses = loaded.getCourses();
+            courseList.setCourses(loaded.getCourses());
             refreshCourseList();
             JOptionPane.showMessageDialog(this, "Loaded from " + JSON_STORE);
         } catch (IOException e) {
@@ -249,7 +250,7 @@ public class CourseManager extends JFrame implements Writable {
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();
 
-        for (Course c : courses) {
+        for (Course c : courseList.getCourses()) {
             jsonArray.put(c.toJson());
         }
 
@@ -264,6 +265,6 @@ public class CourseManager extends JFrame implements Writable {
     }
 
     public HashSet<Course> getCourses() {
-        return courses;
+        return courseList.getCourses();
     }
 }

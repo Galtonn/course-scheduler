@@ -2,70 +2,24 @@
     {
         "assignments": [{
             "date": "2025-03-19",
-            "note": "Write essay on super-Earths",
+            "note": "fds",
             "grade": 0,
-            "name": "Essay",
-            "priority": "High",
-            "category": "Written papers"
+            "name": "fd",
+            "priority": "fdafda",
+            "category": "df"
         }],
-        "name": "SCIE 113",
+        "name": "stenve'",
         "tasks": [{
-            "date": "2025-03-21",
-            "note": "Finish essay"
+            "date": "2025-03-19",
+            "note": "ffdsf"
         }]
     },
     {
-        "assignments": [
-            {
-                "date": "fsdf afdsaf",
-                "note": " a",
-                "grade": 0,
-                "name": "   a",
-                "priority": "dfsf f ds fds f",
-                "category": "fdsf "
-            },
-            {
-                "date": "2025-03-15",
-                "note": "Write a report on projectile motion",
-                "grade": 0,
-                "name": "Lab Report 2",
-                "priority": "Medium",
-                "category": "Lab Report"
-            },
-            {
-                "date": "2025-03-10",
-                "note": "Solve problems on Newton's Laws",
-                "grade": 0,
-                "name": "Homework 1",
-                "priority": "High",
-                "category": "Homework"
-            }
-        ],
-        "name": "Physics 101",
-        "tasks": [
-            {
-                "date": "2025-02-25",
-                "note": "Review lecture notes on kinematics"
-            },
-            {
-                "date": "2025-03-05",
-                "note": "Start working on Homework 1"
-            }
-        ]
-    },
-    {
-        "assignments": [{
-            "date": "2025-03-08",
-            "note": "Limits and Continuity",
-            "grade": 0,
-            "name": "Quiz 1",
-            "priority": "High",
-            "category": "Quiz"
-        }],
-        "name": "Calculus I",
+        "assignments": [],
+        "name": "another",
         "tasks": [{
-            "date": "2025-03-01",
-            "note": "Practice differentiation problems"
+            "date": "2025-03-26",
+            "note": "fda"
         }]
     }
 ]}

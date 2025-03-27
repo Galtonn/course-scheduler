@@ -41,6 +41,8 @@ one site. This will reduce confusion of both students and lecturers when finding
 
 ## Phase 4: Task 2
 
+Tue Mar 25 15:54:10 PDT 2025 <br>
+Added a course with name: course1 <br>
 Tue Mar 25 15:54:17 PDT 2025 <br>
 Added a task with the note: test0 <br>
 Tue Mar 25 15:54:34 PDT 2025 <br>
